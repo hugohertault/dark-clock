@@ -13,7 +13,7 @@ run 03_continuum_smoothing fit_p.py
 run 03_continuum_smoothing fit_p2.py
 run 03_continuum_smoothing fit_diff.py
 run 03_continuum_smoothing fit_diff2.py
-run 05_boson_mass_relaxation controles_mn.py
+run 05_field_mass_relaxation controles_mn.py
 run 07_mimetic_background fit_mimetic.py
 run 07_mimetic_background recon_mimetic.py
 run 07_mimetic_background bump_check.py

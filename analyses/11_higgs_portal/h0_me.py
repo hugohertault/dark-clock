@@ -1,9 +1,9 @@
 """Portail de Higgs mimétique : v(φ=t) => m_e(t). Effet principal sur les observables de fond : 1+z_* et 1+z_drag ∝ m_e.
 Approximation : on néglige σ_T ∝ m_e^-2 (amortissement) et la validité réduite des priors de distance CMB.
 Comparaison : analyse complète ACT DR6+Planck+DESI DR2+Pantheon+ (arXiv:2508.09025) : m_e/m_e0 = 1.0078 ± 0.0047, H0 = 69.41 ± 0.68."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as L
+from darkclock import likelihood as L
 from scipy.optimize import minimize
 lna=np.linspace(np.log(1e-8),0,6000); ob=0.02236; H0S=(73.04,1.04)
 def chi(p,model,prior):

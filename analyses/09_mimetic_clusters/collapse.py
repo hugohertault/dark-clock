@@ -3,11 +3,11 @@ Unités code : ρ_code = 8πG ρ/3 (1/Mpc^2), m = ρ_code r^3 (Mpc).
   r'' = -(m_old + m_inj)/(2 r^2) + V r - ρ_r r
   dm_inj/dt = -dV/dt * r^3     (injection uniforme par volume propre, dε/dt + θε = -dV/dt)
 Le fond (a, V(t), ρ_r) est pris dans le modèle mimétique-DESI reconstruit (ou ΛCDM, w0wa pour contrôle)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.mimetic import H_mimetic
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.mimetic import H_mimetic
+from darkclock.constants import C, OMR
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 lna=np.linspace(np.log(1e-8),0,6000); a=np.exp(lna); ob=0.02236

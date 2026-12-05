@@ -1,6 +1,6 @@
 """Avec courbure, l'invariant sans dimension de poussière+Λ+k est μ = ρ_Λ C² (8πG/3=1, |k|=1, a = rayon de courbure)
 μ = Ω_Λ Ω_m² / |Ω_k|³ à TOUTE époque (constante). Une condition qui fixe μ prédit |Ω_k| = (Ω_Λ Ω_m²/μ)^{1/3}."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 OL, Om = 0.69, 0.31
 out = {}

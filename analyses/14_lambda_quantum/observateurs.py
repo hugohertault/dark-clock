@@ -1,7 +1,7 @@
 """Λ quantique (prior) + sélection d'observateurs comptés en temps propre φ (horloge sombre).
 Univers de référence : h=0.6766, Ω_m=0.31, σ8=0.81, n_s=0.965. On varie ρ_Λ = s ρ_Λ,obs à
 ρ_m a³ et spectre primordial fixés (la poussière mimétique = CDM, croissance standard)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.integrate import quad, solve_ivp
 from scipy.special import erfc

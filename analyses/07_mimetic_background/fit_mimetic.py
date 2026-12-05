@@ -1,8 +1,8 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.mimetic import H_mimetic
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.mimetic import H_mimetic
+from darkclock.constants import C, OMR
 from scipy.optimize import minimize
 lna=np.linspace(np.log(1e-8),0,4000); ob=0.02236; H0R=0.68/C; T0R=1/H0R
 ref=json.load(open(rpath('ref.json')))

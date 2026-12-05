@@ -1,6 +1,6 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
+from darkclock import likelihood as like
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fit_diff.py')).read().split('r=minimize')[0])
 from scipy.optimize import minimize
 prof={}

@@ -1,7 +1,7 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.sorkin import H_powerV
+from darkclock import likelihood as like
+from darkclock.sorkin import H_powerV
 from scipy.optimize import minimize
 import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fit_p.py')).read().split('res={}')[0].split("t=time.time()")[0])
 o,V=chi(0.1197,1e-7,0.0); V0=V[-1,0]; L0=3*(0.683**2-0.1197-ob)/like.C**2

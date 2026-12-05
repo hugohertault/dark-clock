@@ -49,7 +49,7 @@ Chamseddine & Mukhanov 2013; Jiroušek, Shimada, Vikman & Yamaguchi 2022). The c
 ## Layout
 
 ```
-darkboson/          shared Python package
+darkclock/          shared Python package
   constants.py      constants and units (Mpc, c = 1)
   likelihood.py     DESI DR2 BAO + Pantheon+ + Planck 2018 CMB distance priors
   mimetic.py        mimetic background
@@ -63,7 +63,7 @@ analyses/           one analysis per section of the paper
   02_sorkin_everpresent       Sorkin's Λ against DESI DR2
   03_continuum_smoothing      Λ ∝ V^{-p}, smoothed Sorkin, unimodular diffusion
   04_anticorrelated_noise     fractional noise (Hurst exponent H)
-  05_boson_mass_relaxation    field mass / relaxation time
+  05_field_mass_relaxation    field mass / relaxation time
   06_quadratic_energy         |δ| and quadratic noise energies
   07_mimetic_background       mimetic potentials, reconstruction of DESI
   08_mimetic_growth_density   fσ₈, lensing, S₈, density, curvature

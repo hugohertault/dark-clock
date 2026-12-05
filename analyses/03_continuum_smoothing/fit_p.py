@@ -1,7 +1,7 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json, time
-from darkboson import likelihood as like
-from darkboson.sorkin import H_powerV
+from darkclock import likelihood as like
+from darkclock.sorkin import H_powerV
 from scipy.optimize import minimize
 lna=np.linspace(np.log(1e-8),0,4000); ob=0.02236
 def chi(omc,K,p):

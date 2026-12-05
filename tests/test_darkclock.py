@@ -1,11 +1,11 @@
-"""Tests de non-régression du projet Dark boson.  Lancer :  pytest -q tests/
+"""Tests de non-régression du projet The dark clock.  Lancer :  pytest -q tests/
 Ils vérifient que le code redonne les nombres cités dans l'article."""
 import os, subprocess, sys
 import numpy as np
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-from darkboson.constants import C, OMR, OB
+from darkclock.constants import C, OMR, OB
 
 HAVE_DATA = os.path.exists(os.path.join(ROOT, 'data', 'pp.cov'))
 needs_data = pytest.mark.skipif(not HAVE_DATA, reason='lancer data/fetch_data.py')
@@ -23,7 +23,7 @@ def chi2(like, H, omc, ob=OB):
 
 @needs_data
 def test_reference_chi2():
-    from darkboson import likelihood as like
+    from darkclock import likelihood as like
     h, omc = LCDM
     assert abs(chi2(like, like.H_w0wa(LNA, h, omc, OB), omc) - 1422.03) < 0.02
     h, omc, w0, wa = W0WA
@@ -32,9 +32,9 @@ def test_reference_chi2():
 
 @needs_data
 def test_mimetic_constant_potential_is_lcdm():
-    """V = const : le boson mimétique doit redonner ΛCDM (poussière + Λ)."""
-    from darkboson import likelihood as like
-    from darkboson.mimetic import H_mimetic
+    """V = const : le champ mimétique doit redonner ΛCDM (poussière + Λ)."""
+    from darkclock import likelihood as like
+    from darkclock.mimetic import H_mimetic
     h, omc = LCDM
     lna = np.linspace(np.log(1e-8), 0, 4000)
     V0 = (h**2 - omc - OB - OMR)/C**2
@@ -47,7 +47,7 @@ def test_mimetic_constant_potential_is_lcdm():
 
 def test_mimetic_exact_dust_integral():
     """ε a³ = C − ∫ a³ V̇ dt : contrôle de l'intégrateur pour un V(t) linéaire."""
-    from darkboson.mimetic import H_mimetic
+    from darkclock.mimetic import H_mimetic
     lna = np.linspace(np.log(1e-8), 0, 4000)
     k = 1e-9
     H, E, V, T = H_mimetic(lna, 0.12, lambda t: (k*t, k), OB)
@@ -60,7 +60,7 @@ def test_mimetic_exact_dust_integral():
 
 def test_causal_volume_scaling():
     """En ère de matière (EdS) le 4-volume du passé causal croît comme t⁴."""
-    from darkboson.sorkin import _vol_step
+    from darkclock.sorkin import _vol_step
     n = 1
     st = tuple(np.zeros(n) for _ in range(5))
     ts = np.geomspace(1e-6, 1, 20001)
@@ -76,7 +76,7 @@ def test_causal_volume_scaling():
 
 def test_growth_lcdm_growth_index():
     """f = d ln D/d ln a ≈ Ω_m(a)^0.55 en ΛCDM (à 1 % près)."""
-    from darkboson.growth import grow
+    from darkclock.growth import grow
     lna = np.linspace(np.log(1e-3), 0, 4000); a = np.exp(lna)
     h, omc = LCDM
     om = omc + OB; ode = h**2 - om - OMR

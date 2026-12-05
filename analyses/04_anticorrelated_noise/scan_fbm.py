@@ -1,12 +1,12 @@
 import sys
 """Λ(t) = A * 3 H_ref^2 * (V/V_ref)^(H-1) * Y(ln V)  : bruit fractionnaire de Hurst H en V (S = V^H Y, Λ = α S/V).
 H=1/2 : Sorkin (modèle 1), α = A*3*H_ref^2*sqrt(V_ref) ≈ 1.09 A."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson import fbm
-from darkboson.constants import C, OMR
-from darkboson.sorkin import _vol_step
+from darkclock import likelihood as like
+from darkclock import fbm
+from darkclock.constants import C, OMR
+from darkclock.sorkin import _vol_step
 Hh=float(sys.argv[1]); A=float(sys.argv[2]); NS=int(sys.argv[3]); CH=1000; N=4000; ob=0.02236
 VREF=5.0e13; HREF=0.68/C
 ref=json.load(open(rpath('ref.json'))); L0=ref['lcdm']['chi2']

@@ -97,8 +97,7 @@ the wrong sign~\cite{GHP1978}.
 
 The starting hypothesis of this work is that this mode, treated as a physical field, could carry the whole dark sector.
 The field that realises the idea consistently is the mimetic field $\varphi$~\cite{CM2013}. Because it fixes proper
-time ($\varphi=t$) and has no propagating quanta, we call it the \emph{dark clock} rather than a ``boson'', a word that
-suggests a detectable particle. The paper addresses three questions.
+time ($\varphi=t$) and has no propagating quanta, we call it the \emph{dark clock}: it is a clock rather than a detectable particle. The paper addresses three questions.
 \begin{enumerate}
 \item What is the mathematically consistent formulation of the idea, and what exactly is the resulting field?
 \item What does it predict, and does it survive the 2025--2026 data (DESI DR2, Pantheon+, Planck, eBOSS, KiDS, DES,
@@ -340,7 +339,7 @@ valued. Section~\ref{sec:haloes} shows that this fails inside the splashback rad
 \section{Data and method}\label{sec:method}
 %=====================================================================
 
-\paragraph{Likelihood.} All background analyses use the same likelihood (\code{darkboson/likelihood.py}):
+\paragraph{Likelihood.} All background analyses use the same likelihood (\code{darkclock/likelihood.py}):
 \begin{itemize}
 \item BAO: DESI DR2~\cite{DESI2025}, $D_V/r_d$, $D_M/r_d$, $D_H/r_d$ and their covariance;
 \item supernovae: Pantheon+~\cite{Brout2022}, $z>0.01$, without SH0ES calibrators, absolute magnitude marginalised
@@ -352,9 +351,9 @@ The references are $\Lambda$CDM: $\chi^2=1422.03$ ($h=0.6831$, $\omega_c=0.1197$
 ($w_0=-0.849\pm0.054$, $w_a=-0.56\pm0.20$), in agreement with the DESI DR2 analysis.
 
 \paragraph{Model integration.} The background is integrated in $\ln a$ (4000--6000 steps, RK2) with the exact
-relation~\eqref{eq:exact} (\code{darkboson/mimetic.py}). Checks: constant $V$ gives $\chi^2=1422.01$; the
+relation~\eqref{eq:exact} (\code{darkclock/mimetic.py}). Checks: constant $V$ gives $\chi^2=1422.01$; the
 integral~\eqref{eq:exact} is verified to $2\times10^{-3}$ for $V$ linear in $t$; the $\Lambda$CDM growth rate reproduces
-$f=\Omega_m^{0.55}$ to $1\%$ (\code{tests/test\_darkboson.py}).
+$f=\Omega_m^{0.55}$ to $1\%$ (\code{tests/test\_darkclock.py}).
 
 \paragraph{Reproducibility.} All 30 deterministic analyses and the 182 Monte Carlo scan configurations (about 2.8 million
 cosmological histories) were rerun from the repository in a fresh environment. The results agree with the original runs:
@@ -447,7 +446,7 @@ examines whether any additional principle can.
 
 \subsection{Growth and lensing}
 
-With the equations of section~\ref{sec:construction} (\code{darkboson/growth.py}), the redshift-space-distortion velocities
+With the equations of section~\ref{sec:construction} (\code{darkclock/growth.py}), the redshift-space-distortion velocities
 ($f\sigma_8$, eBOSS DR16~\cite{eBOSS2021}) agree to $1\%$ between $\Lambda$CDM, $w_0w_a$ and the dark clock ($\chi^2\approx6$
 for 6 points). The absolute contrast $\delta\rho$ seen by lensing agrees with $\Lambda$CDM to $0$--$2\%$ ($+2.2\%$ at $z=0$,
 against $+1.8\%$ for $w_0w_a$; figure~\ref{fig:growth}). The mimetic ``$\sigma_8$'' drops to $0.62$ and $\Omega_m$ rises to

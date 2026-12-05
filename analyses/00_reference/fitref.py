@@ -1,6 +1,6 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
+from darkclock import likelihood as like
 from scipy.optimize import minimize
 lna=np.linspace(np.log(1e-8),0,6000); ob=0.02236
 def chi2(p,model):

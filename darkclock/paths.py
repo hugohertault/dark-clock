@@ -1,8 +1,8 @@
-"""Chemins du dépôt : données (DARKBOSON_DATA, défaut <repo>/data) et résultats (<repo>/results)."""
+"""Chemins du dépôt : données (DARKCLOCK_DATA, défaut <repo>/data) et résultats (<repo>/results)."""
 import os, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.environ.get('DARKBOSON_DATA', os.path.join(ROOT, 'data'))
-RESULTS = os.environ.get('DARKBOSON_RESULTS', os.path.join(ROOT, 'results'))
+DATA = os.environ.get('DARKCLOCK_DATA', os.path.join(ROOT, 'data'))
+RESULTS = os.environ.get('DARKCLOCK_RESULTS', os.path.join(ROOT, 'results'))
 FIGURES = os.path.join(ROOT, 'figures')
 os.makedirs(RESULTS, exist_ok=True)
 

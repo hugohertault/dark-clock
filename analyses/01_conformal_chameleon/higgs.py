@@ -1,4 +1,4 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 v=246.22; mh=125.25; Mp=2.435e18; mN=0.9389; fN=0.30; me=0.000511; mu_=0.93149
 lam=mh**2/(2*v**2); mu2=mh**2/2

@@ -12,7 +12,7 @@ Pour des halos NFW de masse M (concentration de Dutton & Macciò 2014, z = 0), o
   * pour comparaison, matière noire auto-interagissante : r₁ où ρ(r) ⟨v⟩ (σ/m) t_âge = 1.
 Données : relation de Donato et al. 2009, ρ₀ r₀ = 140 (+80 −30) M☉/pc², r₀ de 0,3 à 30 kpc.
 """
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.optimize import brentq
 

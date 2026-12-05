@@ -1,8 +1,8 @@
-"""D3. Perturbations linéaires du boson mimétique (échelles sous l'horizon), jauge synchrone comobile.
+"""D3. Perturbations linéaires du champ mimétique (échelles sous l'horizon), jauge synchrone comobile.
 
 Le flot u_μ = −∂_μφ est géodésique et irrotationnel (D1). On choisit la jauge où φ = t partout
 (δφ = 0) : c'est la jauge synchrone comobile avec la poussière mimétique. Comme V = V(φ), δV = 0 :
-la part « énergie noire » du boson est strictement homogène, et toute l'inhomogénéité est dans ε.
+la part « énergie noire » du champ est strictement homogène, et toute l'inhomogénéité est dans ε.
 
 Équations covariantes (8πG = 1), dérivée le long du flot notée ˙, θ = ∇_μ u^μ (= □φ au signe près) :
   (C)  ε̇ + θ ε = −V̇                          (équation de φ, D2, forme locale)

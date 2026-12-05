@@ -1,4 +1,4 @@
-"""Λ « toujours présent » de Sorkin et ses variantes (projet Dark boson, §5 de l'article).
+"""Λ « toujours présent » de Sorkin et ses variantes (projet The dark clock, §5 de l'article).
 
 Unités : Mpc, c = 1. H² = ρ + Λ/3 avec ρ = (ω_m a⁻³ + ω_r a⁻⁴)/C² (8πG/3 absorbé).
 V est le 4-volume du passé causal de l'observateur comobile, calculé par récurrence exacte

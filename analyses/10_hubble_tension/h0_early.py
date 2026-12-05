@@ -2,10 +2,10 @@
 Exact en ln a :  ε a^3 = ω_c,early/C^2 - ∫ a^3 (dV/dln a) dln a ;  bilan net : Δω_c = 3∫ a^3 V dln a > 0
 => l'énergie de la bosse est RENDUE à la matière noire (contrairement à l'EDE axionique qui se dilue en a^-6).
 ATTENTION : priors de distance CMB (R, l_A, ω_b) valables pour une physique précoce standard : test seulement indicatif."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as L
-from darkboson.constants import C, OMR
+from darkclock import likelihood as L
+from darkclock.constants import C, OMR
 from scipy.optimize import minimize
 lna=np.linspace(np.log(1e-8),0,6000); a=np.exp(lna); ob=0.02236; d=lna[1]-lna[0]
 H0S=(73.04,1.04)

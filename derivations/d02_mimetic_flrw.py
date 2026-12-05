@@ -1,4 +1,4 @@
-"""D2. Équations cosmologiques du boson mimétique, dérivées de l'action en minisuperespace.
+"""D2. Équations cosmologiques du champ mimétique, dérivées de l'action en minisuperespace.
 
 Action (8πG = 1, signature −+++), Chamseddine–Mukhanov (2013), Chamseddine–Mukhanov–Vikman (2014) :
     S = ∫ d⁴x √−g [ R/2 + λ (g^{μν}∂_μφ∂_νφ + 1) − V(φ) ] + S_m

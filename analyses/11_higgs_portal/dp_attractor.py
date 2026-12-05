@@ -4,7 +4,7 @@ A(χ) = exp(κ χ^2/2) ; équation (repère d'Einstein, N = ln a, 3 - χ'^2 ≈ 
 avec w = p_tot/ρ_tot (le rayonnement ne source pas : 1-3w ne compte que matière et Λ (1-3w = 4 pour Λ !)).
 On suit sépérément matière et Λ :  (1-3w)ρ_tot = ρ_m + 4ρ_Λ.
 Couplage non universel à l'électron : δ ln m_e = ξ χ (linéaire) => δ(z) ∝ χ(z). On demande δ(1100) = 0.008."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.integrate import solve_ivp
 Om,Or=0.304,9.0e-5; OL=1-Om-Or

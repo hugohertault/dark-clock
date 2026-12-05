@@ -1,4 +1,4 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq

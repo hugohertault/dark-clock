@@ -1,9 +1,9 @@
 import sys
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json, time
-from darkboson import likelihood as like
-from darkboson.sorkin import sim_smoothed
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.sorkin import sim_smoothed
+from darkclock.constants import C, OMR
 delta=float(sys.argv[1]); alpha=float(sys.argv[2]); NS=int(sys.argv[3]); CH=2000; N=4000; ob=0.02236
 ref=json.load(open(rpath('ref.json'))); L0=ref['lcdm']['chi2']
 omcs=[0.116,0.120,0.124]

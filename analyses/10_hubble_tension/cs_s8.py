@@ -2,10 +2,10 @@
 Croissance dépendant de k (fond ΛCDM) :
  dδc/dN=-Θc ; dδb/dN=-Θb ; dΘc/dN=-(2+dlnH/dN)Θc-1.5(ε δc+ρb δb)/H^2+(c_s k/(aH))^2 δc ; dΘb/dN=-(2+dlnH/dN)Θb-1.5(ε δc+ρb δb)/H^2
 σ8 = intégrale du spectre Eisenstein-Hu × suppression^2 ; suppression de P(k) aux échelles Lyman-α (k = 1-5 h/Mpc, z = 3)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.constants import C, OMR
 from scipy.integrate import quad
 ref=json.load(open(rpath('ref.json'))); h,omc=ref['lcdm']['x']; ob=0.02236
 lna=np.linspace(np.log(1e-2),0,3000); a=np.exp(lna); dN=lna[1]-lna[0]

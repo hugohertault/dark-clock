@@ -12,7 +12,7 @@ rapportée au rayon de retournement r_ta, nombre de flux en fonction du rayon, p
 masse contenue dans la région multi-flux, densité moyenne à l'intérieur de la caustique externe.
 Usage : python caustique_sphere.py [N] [t_fin]
 """
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json, sys
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 3000

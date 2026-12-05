@@ -3,11 +3,11 @@ import sys
 Modèle (1) : Λ = α |S| / V  (S marche aléatoire en V : Λ > 0, ⟨Λ⟩ = α sqrt(2/π)/sqrt(V) ∝ 1/sqrt(N)).
 Modèle (1q) : énergie quadratique Λ = α ℓ_P^2 S^2/V^{3/2}... -> voir rapport : 1/N, 10^-122 trop petit (pas simulé).
 Modèle (2) : S relaxe avec un taux κ H(t) (temps de relaxation ~1/H) : dS = -κ H S dt + dW(V)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.constants import C, OMR
-from darkboson.sorkin import _vol_step
+from darkclock import likelihood as like
+from darkclock.constants import C, OMR
+from darkclock.sorkin import _vol_step
 alpha=float(sys.argv[1]); kappa=float(sys.argv[2]); NS=int(sys.argv[3]); CH=2000; N=4000; ob=0.02236
 ref=json.load(open(rpath('ref.json'))); L0=ref['lcdm']['chi2']
 def sim(omc,xi):

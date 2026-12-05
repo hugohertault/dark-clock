@@ -1,6 +1,6 @@
 """Contrôles rapides partie (2) : univers sans composante de type poussière ; limite de Jeans du mimétique ; a0 de Verlinde."""
 import numpy as np
-from darkboson import likelihood as like
+from darkclock import likelihood as like
 from scipy.optimize import minimize_scalar
 lna=np.linspace(np.log(1e-8),0,6000); ob=0.02236
 def tot(h,omc):

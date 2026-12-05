@@ -2,7 +2,7 @@
 (results/archive_2026-12-04/) et écrit results/scans_summary.json.
 Pour chaque configuration : meilleur χ² et Δχ² par rapport à ΛCDM, fraction d'univers valides."""
 import glob, json, os
-from darkboson.paths import RESULTS, res
+from darkclock.paths import RESULTS, res
 
 A = os.path.join(RESULTS, 'archive_2026-12-04')
 L0 = json.load(open(res('ref.json')))['lcdm']['chi2']

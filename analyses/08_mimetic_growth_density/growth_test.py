@@ -1,9 +1,9 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.mimetic import H_mimetic
-from darkboson.growth import grow
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.mimetic import H_mimetic
+from darkclock.growth import grow
+from darkclock.constants import C, OMR
 lna=np.linspace(np.log(1e-8),0,6000); a=np.exp(lna); ob=0.02236; H0R=0.68/C; T0R=1/H0R
 ref=json.load(open(rpath('ref.json'))); rec=json.load(open(rpath('recon_mimetic.json'))); fm=json.load(open(rpath('fit_mimetic.json')))
 RSD=[(0.15,0.53,0.16),(0.38,0.500,0.047),(0.51,0.455,0.039),(0.70,0.448,0.043),(0.85,0.315,0.095),(1.48,0.462,0.045)]  # eBOSS DR16 Table III, RSD seul

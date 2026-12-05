@@ -1,7 +1,7 @@
 """Comptages d'amas (Sheth-Tormen, spectre Eisenstein-Hu sans oscillations).
 L'effondrement sphérique (collapse.py) donne, pour chaque modèle, la surdensité initiale δ_i nécessaire pour s'effondrer à z.
 σ8 'effectif' pour les amas : σ8_eff(z) = σ8_ref * D_ΛCDM-normalisé * δ_i,ΛCDM(z) / δ_i,modèle(z) ; masses multipliées par (1 + m_inj/m_old)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.integrate import quad
 col=json.load(open(rpath('collapse.json'))); ref=json.load(open(rpath('ref.json')))

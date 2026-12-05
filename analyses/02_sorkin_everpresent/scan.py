@@ -1,9 +1,9 @@
 import sys
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.sorkin import sim_sorkin
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.sorkin import sim_sorkin
+from darkclock.constants import C, OMR
 from scipy.special import logsumexp
 alpha=float(sys.argv[1]); NS=int(sys.argv[2]); ZON=float(sys.argv[3]) if len(sys.argv)>3 else None; CH=2000; N=6000; ob=0.02236
 omcs=np.round(np.arange(0.110,0.1301,0.002),3)

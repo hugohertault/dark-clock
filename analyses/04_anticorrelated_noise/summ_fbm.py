@@ -1,4 +1,4 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import json, glob, numpy as np
 ref=json.load(open(rpath('ref.json'))); L0=ref['lcdm']['chi2']; N0=10**242.8
 rows=[]

@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from darkboson.paths import res, FIGURES
+from darkclock.paths import res, FIGURES
 
 os.makedirs(FIGURES, exist_ok=True)
 # validated categorical palette (fixed order) + text inks
@@ -86,8 +86,8 @@ ax[1].set_ylim(0.98, 1.03); ax[1].set_xlabel('z'); ax[1].legend(fontsize=6.5)
 save(fig, 'fig3_croissance')
 
 # ---------- F4 : Sorkin
-from darkboson.sorkin import sim_sorkin
-from darkboson.constants import C, OMR, OB
+from darkclock.sorkin import sim_sorkin
+from darkclock.constants import C, OMR, OB
 lna, H, ok = sim_sorkin(0.1, 0.12, OB, nseed=60, N=4000, seed=3)
 a = np.exp(lna); rho = ((0.12 + OB)*a**-3 + OMR*a**-4)/C**2
 OL = 1 - rho[:, None]/H**2

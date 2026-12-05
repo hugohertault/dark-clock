@@ -1,8 +1,8 @@
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.sorkin import sim_sorkin
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.sorkin import sim_sorkin
+from darkclock.constants import C, OMR
 ob=0.02236; N=6000
 xi=np.random.default_rng(1000+48).standard_normal((N,2000))
 omc=0.122

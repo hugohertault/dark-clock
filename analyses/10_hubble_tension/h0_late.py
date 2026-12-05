@@ -1,9 +1,9 @@
 """A. Potentiel mimétique tardif libre = n'importe quel H(z) tardif (dégénérescence). On le représente par
 une densité d'énergie noire effective libre par paliers en z (4 noeuds, interpolation en ln a) + prior SH0ES."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.constants import C, OMR
+from darkclock import likelihood as like
+from darkclock.constants import C, OMR
 from scipy.optimize import minimize
 lna=np.linspace(np.log(1e-8),0,6000); a=np.exp(lna); ob=0.02236
 H0S=(73.04,1.04)   # SH0ES 2022 ; 2025 : 73.49 ± 0.93

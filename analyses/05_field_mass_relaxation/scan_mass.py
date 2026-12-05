@@ -1,13 +1,13 @@
 import sys
-"""Boson sombre = porteur du nombre d'éléments ; ses fluctuations relaxent avec une masse m(t).
+"""Champ sombre = porteur du nombre d'éléments ; ses fluctuations relaxent avec une masse m(t).
 dS = -m(t) S dt + dW(V)  (Ornstein-Uhlenbeck en temps propre, bruit de Sorkin en V),  Λ = α S / V.
 m(t) = mu * H0ref * (rho_m(a)/rho_m0)^q :  q=0 masse fixe ; q=3/4 caméléon n=1 (m^2 ∝ rho^{3/2}) ;
 q=(n+2)/(2(n+1)) caméléon général ; q=1/2 -> m ∝ H en ère de matière (sans échelle)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
-from darkboson import likelihood as like
-from darkboson.constants import C, OMR
-from darkboson.sorkin import _vol_step
+from darkclock import likelihood as like
+from darkclock.constants import C, OMR
+from darkclock.sorkin import _vol_step
 q=float(sys.argv[1]); mu=float(sys.argv[2]); alpha=float(sys.argv[3]); NS=int(sys.argv[4]); CH=2000; N=4000; ob=0.02236
 H0R=0.68/C
 ref=json.load(open(rpath('ref.json'))); L0=ref['lcdm']['chi2']

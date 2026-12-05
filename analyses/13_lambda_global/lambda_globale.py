@@ -1,6 +1,6 @@
 """Conditions globales reliant Λ (constante unimodulaire) et C (poussière mimétique, ρ_c a³ = C).
 Unités : 8πG/3 = 1 dans les parties analytiques (H² = Σρ)."""
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import sys, os, json, numpy as np
 from scipy.integrate import quad, solve_ivp
 from scipy.optimize import brentq, minimize_scalar
@@ -48,8 +48,8 @@ print(f"C. ρ_Λ = ½⟨ρ_m⟩ (S_sur couche=0, poussière L=-ρ) : x = {xC:.3f
 out['C'] = dict(x=xC, OmL=OLC)
 
 # ajustement contraint aux données (avec radiation) : pour h donné, ω_m tel que ρ_Λ = ½⟨ρ_m⟩ sur [0,t0]
-from darkboson.likelihood import observables, H_w0wa
-from darkboson.constants import C as CC, OMR, OB
+from darkclock.likelihood import observables, H_w0wa
+from darkclock.constants import C as CC, OMR, OB
 lna = np.linspace(np.log(1e-5), 0, 6000)
 def chi2(h, omc):
     H = H_w0wa(lna, h, omc, OB)[:, None]; o = observables(lna, H, OB, omc+OB)

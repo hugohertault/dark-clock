@@ -14,7 +14,7 @@ Coupures étudiées :
 Sorties : redshifts où 1 %, 10 %, 50 % de la matière noire est passée en régime multi-flux ;
 masse de demi-mode M_hm(z) du terme γ (comparée à la borne des satellites + lentilles + Lyman-α).
 """
-from darkboson.paths import res as rpath
+from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.integrate import quad, solve_ivp
 
