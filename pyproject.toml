@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "darkboson"
+version = "1.0.0"
+description = "Mode conforme de la métrique et secteur sombre : codes et simulations du projet Dark boson"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=1.5", "sympy>=1.12", "matplotlib>=3.7"]
+license = {text = "MIT"}
+
+[tool.setuptools]
+packages = ["darkboson"]

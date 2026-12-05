@@ -1,0 +1,1282 @@
+{
+ "n_configs": 182,
+ "identical": 178,
+ "different": 4,
+ "missing": [],
+ "rows": [
+  {
+   "config": "abs_0.01_0",
+   "best_chi2": 128206.14174127133,
+   "dchi2_vs_lcdm": 126784.1161421094,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.01_1",
+   "best_chi2": 133787.4460046594,
+   "dchi2_vs_lcdm": 132365.42040549745,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.01_10",
+   "best_chi2": 143970.59203491712,
+   "dchi2_vs_lcdm": 142548.56643575517,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.01_3",
+   "best_chi2": 138176.07779451206,
+   "dchi2_vs_lcdm": 136754.05219535012,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.03_0",
+   "best_chi2": 93130.64947030832,
+   "dchi2_vs_lcdm": 91708.62387114638,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.03_1",
+   "best_chi2": 108262.37053835706,
+   "dchi2_vs_lcdm": 106840.34493919513,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.03_10",
+   "best_chi2": 137850.90813317747,
+   "dchi2_vs_lcdm": 136428.88253401552,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.03_3",
+   "best_chi2": 121054.04718221573,
+   "dchi2_vs_lcdm": 119632.02158305379,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.1_0",
+   "best_chi2": 12910.469232450412,
+   "dchi2_vs_lcdm": 11488.443633288474,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.1_1",
+   "best_chi2": 36580.044333512094,
+   "dchi2_vs_lcdm": 35158.01873435016,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.1_10",
+   "best_chi2": 118041.1356754382,
+   "dchi2_vs_lcdm": 116619.11007627627,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.1_3",
+   "best_chi2": 69865.46985285537,
+   "dchi2_vs_lcdm": 68443.44425369344,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.3_0",
+   "best_chi2": 15238.87231247997,
+   "dchi2_vs_lcdm": 13816.846713318033,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.3_1",
+   "best_chi2": 12486.295496310478,
+   "dchi2_vs_lcdm": 11064.26989714854,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.3_10",
+   "best_chi2": 75727.13012553136,
+   "dchi2_vs_lcdm": 74305.10452636943,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_0.3_3",
+   "best_chi2": 11044.805408208036,
+   "dchi2_vs_lcdm": 9622.779809046098,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_1_0",
+   "best_chi2": 231661.57872489153,
+   "dchi2_vs_lcdm": 230239.55312572958,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_1_1",
+   "best_chi2": 173884.34176097746,
+   "dchi2_vs_lcdm": 172462.3161618155,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_1_10",
+   "best_chi2": 70539.43006444458,
+   "dchi2_vs_lcdm": 69117.40446528264,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "abs_1_3",
+   "best_chi2": 104495.88436434446,
+   "dchi2_vs_lcdm": 103073.85876518252,
+   "okfrac": null,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.2_0.1",
+   "best_chi2": 3583221.0558335274,
+   "dchi2_vs_lcdm": 3581799.0302343653,
+   "okfrac": 0.1303,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.2_0.3",
+   "best_chi2": 13438640.91568406,
+   "dchi2_vs_lcdm": 13437218.890084898,
+   "okfrac": 0.16855,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.2_0.7",
+   "best_chi2": 13438645.36354077,
+   "dchi2_vs_lcdm": 13437223.33794161,
+   "okfrac": 0.19863333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.2_1.5",
+   "best_chi2": 13438641.775526019,
+   "dchi2_vs_lcdm": 13437219.749926858,
+   "okfrac": 0.22546666666666668,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.3_0.1",
+   "best_chi2": 392612.70293555286,
+   "dchi2_vs_lcdm": 391190.67733639095,
+   "okfrac": 0.033416666666666664,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.3_0.3",
+   "best_chi2": 732489.3265061296,
+   "dchi2_vs_lcdm": 731067.3009069676,
+   "okfrac": 0.038066666666666665,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.3_0.7",
+   "best_chi2": 1290706.6392603861,
+   "dchi2_vs_lcdm": 1289284.6136612243,
+   "okfrac": 0.038566666666666666,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.3_1.5",
+   "best_chi2": 1348465.934818316,
+   "dchi2_vs_lcdm": 1347043.9092191542,
+   "okfrac": 0.0386,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.4_0.1",
+   "best_chi2": 395473.97627548105,
+   "dchi2_vs_lcdm": 394051.95067631913,
+   "okfrac": 0.004783333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.4_0.3",
+   "best_chi2": 387613.19684626185,
+   "dchi2_vs_lcdm": 386191.17124709993,
+   "okfrac": 0.013533333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.4_0.7",
+   "best_chi2": 388921.9398878125,
+   "dchi2_vs_lcdm": 387499.91428865056,
+   "okfrac": 0.022116666666666666,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.4_1.5",
+   "best_chi2": 387995.56449166854,
+   "dchi2_vs_lcdm": 386573.5388925066,
+   "okfrac": 0.02896666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.5_0.1",
+   "best_chi2": 1994.606686400045,
+   "dchi2_vs_lcdm": 572.5810872381071,
+   "okfrac": 0.9974833333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.5_0.3",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.5_0.7",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.5_1.5",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.6_0.1",
+   "best_chi2": 2389.0437664883966,
+   "dchi2_vs_lcdm": 967.0181673264588,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.6_0.3",
+   "best_chi2": 1626.088880489063,
+   "dchi2_vs_lcdm": 204.0632813271252,
+   "okfrac": 0.9319833333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.6_0.7",
+   "best_chi2": 2071.8439690978457,
+   "dchi2_vs_lcdm": 649.8183699359079,
+   "okfrac": 0.34475,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.6_1.5",
+   "best_chi2": 7766.379556870383,
+   "dchi2_vs_lcdm": 6344.353957708445,
+   "okfrac": 0.0816,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.7_0.1",
+   "best_chi2": 3673.1003591826548,
+   "dchi2_vs_lcdm": 2251.074760020717,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.7_0.3",
+   "best_chi2": 1495.6148365394502,
+   "dchi2_vs_lcdm": 73.58923737751229,
+   "okfrac": 0.9475333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.7_0.7",
+   "best_chi2": 1615.126470828001,
+   "dchi2_vs_lcdm": 193.10087166606309,
+   "okfrac": 0.5736333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.7_1.5",
+   "best_chi2": 2741.2431622698214,
+   "dchi2_vs_lcdm": 1319.2175631078835,
+   "okfrac": 0.30988333333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.8_0.1",
+   "best_chi2": 6310.885700650071,
+   "dchi2_vs_lcdm": 4888.860101488133,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.8_0.3",
+   "best_chi2": 1422.117000192653,
+   "dchi2_vs_lcdm": 0.09140103071513295,
+   "okfrac": 0.9377,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.8_0.7",
+   "best_chi2": 1538.0462580754108,
+   "dchi2_vs_lcdm": 116.02065891347297,
+   "okfrac": 0.6538833333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.8_1.5",
+   "best_chi2": 2103.6783915963897,
+   "dchi2_vs_lcdm": 681.6527924344518,
+   "okfrac": 0.4514666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.95_0.1",
+   "best_chi2": 10749.347579153353,
+   "dchi2_vs_lcdm": 9327.321979991415,
+   "okfrac": 0.9999,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.95_0.3",
+   "best_chi2": 1420.5647157802946,
+   "dchi2_vs_lcdm": -1.4608833816432707,
+   "okfrac": 0.8902166666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.95_0.7",
+   "best_chi2": 1430.8858128198326,
+   "dchi2_vs_lcdm": 8.860213657894747,
+   "okfrac": 0.6917833333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.95_1.5",
+   "best_chi2": 1463.4848996695423,
+   "dchi2_vs_lcdm": 41.45930050760444,
+   "okfrac": 0.5689666666666666,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.9_0.1",
+   "best_chi2": 10903.295234282876,
+   "dchi2_vs_lcdm": 9481.269635120938,
+   "okfrac": 0.9999666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.9_0.3",
+   "best_chi2": 1419.278164569804,
+   "dchi2_vs_lcdm": -2.7474345921339136,
+   "okfrac": 0.9120833333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.9_0.7",
+   "best_chi2": 1465.8725650474803,
+   "dchi2_vs_lcdm": 43.84696588554243,
+   "okfrac": 0.68635,
+   "identical_to_archive": true
+  },
+  {
+   "config": "fbm_0.9_1.5",
+   "best_chi2": 1479.8277346294383,
+   "dchi2_vs_lcdm": 57.80213546750042,
+   "okfrac": 0.5383166666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_0.1_0.1",
+   "best_chi2": 3607.286481655174,
+   "dchi2_vs_lcdm": 2185.2608824932363,
+   "okfrac": 0.9996,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_0.1_0.3",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_0.1_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_100_0.1",
+   "best_chi2": 128588.73969056446,
+   "dchi2_vs_lcdm": 127166.71409140252,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_100_0.3",
+   "best_chi2": 96216.98751131134,
+   "dchi2_vs_lcdm": 94794.9619121494,
+   "okfrac": 0.665,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_100_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_10_0.1",
+   "best_chi2": 44280.5417035004,
+   "dchi2_vs_lcdm": 42858.51610433846,
+   "okfrac": 0.9999,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_10_0.3",
+   "best_chi2": 6492.550780349997,
+   "dchi2_vs_lcdm": 5070.525181188059,
+   "okfrac": 0.016966666666666668,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_10_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_1_0.1",
+   "best_chi2": 3458.9104552352264,
+   "dchi2_vs_lcdm": 2036.8848560732886,
+   "okfrac": 0.9997,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_1_0.3",
+   "best_chi2": 39134.19127090759,
+   "dchi2_vs_lcdm": 37712.16567174565,
+   "okfrac": 0.0004,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.5_1_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_0.1_0.1",
+   "best_chi2": 2506.8827093555747,
+   "dchi2_vs_lcdm": 1084.8571101936368,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_0.1_0.3",
+   "best_chi2": 1845.538960171557,
+   "dchi2_vs_lcdm": 423.5133610096191,
+   "okfrac": 0.6582333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_0.1_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_100_0.1",
+   "best_chi2": 141472.4195468895,
+   "dchi2_vs_lcdm": 140050.39394772754,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_100_0.3",
+   "best_chi2": 131556.59269859205,
+   "dchi2_vs_lcdm": 130134.56709943012,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_100_1",
+   "best_chi2": 109667.33683867814,
+   "dchi2_vs_lcdm": 108245.3112395162,
+   "okfrac": 0.9998,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_100_10",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_100_3",
+   "best_chi2": 218942.69429588434,
+   "dchi2_vs_lcdm": 217520.6686967224,
+   "okfrac": 0.030766666666666668,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_10_0.1",
+   "best_chi2": 105234.77211360961,
+   "dchi2_vs_lcdm": 103812.74651444767,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_10_0.3",
+   "best_chi2": 45060.174779898574,
+   "dchi2_vs_lcdm": 43638.14918073664,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_10_1",
+   "best_chi2": 3195.407748331424,
+   "dchi2_vs_lcdm": 1773.3821491694862,
+   "okfrac": 0.13786666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_10_10",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_10_3",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_1_0.1",
+   "best_chi2": 12523.149911730141,
+   "dchi2_vs_lcdm": 11101.124312568203,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_1_0.3",
+   "best_chi2": 1854.350602961077,
+   "dchi2_vs_lcdm": 432.32500379913904,
+   "okfrac": 0.9476666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0.75_1_1",
+   "best_chi2": 589680.5950268849,
+   "dchi2_vs_lcdm": 588258.569427723,
+   "okfrac": 0.0001,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_0.1_0.1",
+   "best_chi2": 3438.8420640497716,
+   "dchi2_vs_lcdm": 2016.8164648878337,
+   "okfrac": 0.9996,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_0.1_0.3",
+   "best_chi2": 270110.6143112027,
+   "dchi2_vs_lcdm": 268688.5887120408,
+   "okfrac": 3.3333333333333335e-05,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_0.1_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_100_0.1",
+   "best_chi2": 10678.140498892757,
+   "dchi2_vs_lcdm": 9256.11489973082,
+   "okfrac": 0.9996,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_100_0.3",
+   "best_chi2": 18520.708973039647,
+   "dchi2_vs_lcdm": 17098.68337387771,
+   "okfrac": 0.00023333333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_100_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_10_0.1",
+   "best_chi2": 8607.765155005578,
+   "dchi2_vs_lcdm": 7185.73955584364,
+   "okfrac": 0.9996,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_10_0.3",
+   "best_chi2": 1766961.5728359886,
+   "dchi2_vs_lcdm": 1765539.5472368267,
+   "okfrac": 0.0001,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_10_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_1_0.1",
+   "best_chi2": 4156.708383283866,
+   "dchi2_vs_lcdm": 2734.6827841219283,
+   "okfrac": 0.9996,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_1_0.3",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_0_1_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_0.1_0.1",
+   "best_chi2": 5247.59762010423,
+   "dchi2_vs_lcdm": 3825.5720209422925,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_0.1_0.3",
+   "best_chi2": 1588.1208965718934,
+   "dchi2_vs_lcdm": 166.0952974099555,
+   "okfrac": 0.9312333333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_0.1_1",
+   "best_chi2": 6194.716809425269,
+   "dchi2_vs_lcdm": 4772.691210263331,
+   "okfrac": 0.024833333333333332,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_100_0.1",
+   "best_chi2": 143889.06623699336,
+   "dchi2_vs_lcdm": 142467.0406378314,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_100_0.3",
+   "best_chi2": 138011.66598266517,
+   "dchi2_vs_lcdm": 136589.64038350323,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_100_1",
+   "best_chi2": 122642.45781065238,
+   "dchi2_vs_lcdm": 121220.43221149045,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_100_10",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_100_3",
+   "best_chi2": 117494.75730589397,
+   "dchi2_vs_lcdm": 116072.73170673204,
+   "okfrac": 0.2781,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_10_0.1",
+   "best_chi2": 124718.93282029565,
+   "dchi2_vs_lcdm": 123296.90722113372,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_10_0.3",
+   "best_chi2": 89640.20882742286,
+   "dchi2_vs_lcdm": 88218.18322826092,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_10_1",
+   "best_chi2": 20400.606782499948,
+   "dchi2_vs_lcdm": 18978.58118333801,
+   "okfrac": 0.5961333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_10_10",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_10_3",
+   "best_chi2": 8605.444403968351,
+   "dchi2_vs_lcdm": 7183.418804806413,
+   "okfrac": 0.0008333333333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_1_0.1",
+   "best_chi2": 54760.040836878085,
+   "dchi2_vs_lcdm": 53338.01523771614,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_1_0.3",
+   "best_chi2": 1800.3192921294622,
+   "dchi2_vs_lcdm": 378.2936929675243,
+   "okfrac": 0.9899,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1.5_1_1",
+   "best_chi2": 2258.6379106914465,
+   "dchi2_vs_lcdm": 836.6123115295086,
+   "okfrac": 0.09683333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_0.1_0.1",
+   "best_chi2": 3443.7225926512074,
+   "dchi2_vs_lcdm": 2021.6969934892695,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_0.1_0.3",
+   "best_chi2": 1785.4906132415263,
+   "dchi2_vs_lcdm": 363.4650140795884,
+   "okfrac": 0.8405666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_0.1_1",
+   "best_chi2": 848445.1209355518,
+   "dchi2_vs_lcdm": 847023.0953363898,
+   "okfrac": 0.0008,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_100_0.1",
+   "best_chi2": 142679.93115766277,
+   "dchi2_vs_lcdm": 141257.90555850082,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_100_0.3",
+   "best_chi2": 134729.80312509093,
+   "dchi2_vs_lcdm": 133307.77752592898,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_100_1",
+   "best_chi2": 115595.26772869358,
+   "dchi2_vs_lcdm": 114173.24212953165,
+   "okfrac": 0.9998333333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_100_10",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_100_3",
+   "best_chi2": 128719.00899613771,
+   "dchi2_vs_lcdm": 127296.98339697577,
+   "okfrac": 0.131,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_10_0.1",
+   "best_chi2": 114573.76550105112,
+   "dchi2_vs_lcdm": 113151.73990188919,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_10_0.3",
+   "best_chi2": 64006.343288639226,
+   "dchi2_vs_lcdm": 62584.31768947729,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_10_1",
+   "best_chi2": 3363.0698395621885,
+   "dchi2_vs_lcdm": 1941.0442404002506,
+   "okfrac": 0.37273333333333336,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_10_10",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_10_3",
+   "best_chi2": 1887835.4805737226,
+   "dchi2_vs_lcdm": 1886413.4549745608,
+   "okfrac": 3.3333333333333335e-05,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_1_0.1",
+   "best_chi2": 30873.379452213765,
+   "dchi2_vs_lcdm": 29451.353853051827,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_1_0.3",
+   "best_chi2": 1937.9282078747044,
+   "dchi2_vs_lcdm": 515.9026087127666,
+   "okfrac": 0.9771333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_1_1_1",
+   "best_chi2": 3783.6249327426494,
+   "dchi2_vs_lcdm": 2361.5993335807116,
+   "okfrac": 0.007833333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_0.1_0.1",
+   "best_chi2": 22941.427515013405,
+   "dchi2_vs_lcdm": 21519.401915851467,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_0.1_0.3",
+   "best_chi2": 1579.320492446203,
+   "dchi2_vs_lcdm": 157.29489328426507,
+   "okfrac": 0.9585,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_0.1_1",
+   "best_chi2": 2912.826311653809,
+   "dchi2_vs_lcdm": 1490.8007124918713,
+   "okfrac": 0.08036666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_100_0.1",
+   "best_chi2": 144393.35731251308,
+   "dchi2_vs_lcdm": 142971.33171335113,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_100_0.3",
+   "best_chi2": 139445.70170446814,
+   "dchi2_vs_lcdm": 138023.6761053062,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_100_1",
+   "best_chi2": 125740.08090342305,
+   "dchi2_vs_lcdm": 124318.05530426111,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_10_0.1",
+   "best_chi2": 128392.68668386097,
+   "dchi2_vs_lcdm": 126970.66108469904,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_10_0.3",
+   "best_chi2": 99419.78308094612,
+   "dchi2_vs_lcdm": 97997.75748178418,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_10_1",
+   "best_chi2": 43357.64146216536,
+   "dchi2_vs_lcdm": 41935.61586300342,
+   "okfrac": 0.6957,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_1_0.1",
+   "best_chi2": 75017.2934342913,
+   "dchi2_vs_lcdm": 73595.26783512937,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_1_0.3",
+   "best_chi2": 9450.145071624345,
+   "dchi2_vs_lcdm": 8028.119472462407,
+   "okfrac": 0.9926333333333334,
+   "identical_to_archive": true
+  },
+  {
+   "config": "mass_2_1_1",
+   "best_chi2": 2216.363809355207,
+   "dchi2_vs_lcdm": 794.3382101932693,
+   "okfrac": 0.2085,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_0.03",
+   "best_chi2": 10407.695114957005,
+   "dchi2_vs_lcdm": 8985.669515795067,
+   "okfrac": 1.0,
+   "identical_to_archive": false
+  },
+  {
+   "config": "scan_0.1",
+   "best_chi2": 2524.088403655436,
+   "dchi2_vs_lcdm": 1102.0628044934983,
+   "okfrac": 0.999425,
+   "identical_to_archive": false
+  },
+  {
+   "config": "scan_0.1_10.0",
+   "best_chi2": 3488.737913677227,
+   "dchi2_vs_lcdm": 2066.712314515289,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_0.1_100.0",
+   "best_chi2": 3423.7371301337353,
+   "dchi2_vs_lcdm": 2001.7115309717974,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_0.2",
+   "best_chi2": 2086.1570782049107,
+   "dchi2_vs_lcdm": 664.1314790429728,
+   "okfrac": 0.2543931818181818,
+   "identical_to_archive": false
+  },
+  {
+   "config": "scan_0.3",
+   "best_chi2": 30152.240299848094,
+   "dchi2_vs_lcdm": 28730.214700686156,
+   "okfrac": 0.0005,
+   "identical_to_archive": false
+  },
+  {
+   "config": "scan_0.3_10.0",
+   "best_chi2": 1700.781329896547,
+   "dchi2_vs_lcdm": 278.7557307346092,
+   "okfrac": 0.6656027272727273,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_0.3_100.0",
+   "best_chi2": 1851.7003318174934,
+   "dchi2_vs_lcdm": 429.67473265555554,
+   "okfrac": 0.42566363636363636,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_0.6_10.0",
+   "best_chi2": 2491.417948299659,
+   "dchi2_vs_lcdm": 1069.3923491377213,
+   "okfrac": 0.036445454545454545,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_0.6_100.0",
+   "best_chi2": 8746.659039839316,
+   "dchi2_vs_lcdm": 7324.6334406773785,
+   "okfrac": 0.0011545454545454545,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_1_10.0",
+   "best_chi2": 273023.79535127326,
+   "dchi2_vs_lcdm": 271601.76975211134,
+   "okfrac": 0.029472727272727272,
+   "identical_to_archive": true
+  },
+  {
+   "config": "scan_1_100.0",
+   "best_chi2": 8230091.692824276,
+   "dchi2_vs_lcdm": 8228669.667225114,
+   "okfrac": 0.0022818181818181817,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_0_0.03",
+   "best_chi2": 13856.302641471208,
+   "dchi2_vs_lcdm": 12434.27704230927,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_0_0.1",
+   "best_chi2": 2905.080366456982,
+   "dchi2_vs_lcdm": 1483.0547672950443,
+   "okfrac": 0.9995,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_0_0.3",
+   "best_chi2": 15613.786205712468,
+   "dchi2_vs_lcdm": 14191.76060655053,
+   "okfrac": 0.00011666666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_0_1",
+   "best_chi2": 1e+99,
+   "dchi2_vs_lcdm": 1e+99,
+   "okfrac": 0.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_0_10",
+   "best_chi2": 13438499.974515267,
+   "dchi2_vs_lcdm": 13437077.948916106,
+   "okfrac": 0.0013333333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_0_3",
+   "best_chi2": 13437736.428511653,
+   "dchi2_vs_lcdm": 13436314.402912492,
+   "okfrac": 0.0002,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_10_0.03",
+   "best_chi2": 13438616.111830221,
+   "dchi2_vs_lcdm": 13437194.08623106,
+   "okfrac": 0.50305,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_10_0.1",
+   "best_chi2": 13438613.323978724,
+   "dchi2_vs_lcdm": 13437191.298379563,
+   "okfrac": 0.50305,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_10_0.3",
+   "best_chi2": 13438618.664629392,
+   "dchi2_vs_lcdm": 13437196.639030231,
+   "okfrac": 0.50305,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_10_1",
+   "best_chi2": 13438618.877328476,
+   "dchi2_vs_lcdm": 13437196.851729315,
+   "okfrac": 0.50305,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_10_10",
+   "best_chi2": 13438635.187940532,
+   "dchi2_vs_lcdm": 13437213.162341371,
+   "okfrac": 0.50305,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_10_3",
+   "best_chi2": 13438640.369875519,
+   "dchi2_vs_lcdm": 13437218.344276357,
+   "okfrac": 0.50305,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_1_0.03",
+   "best_chi2": 5196.505732601103,
+   "dchi2_vs_lcdm": 3774.480133439165,
+   "okfrac": 1.0,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_1_0.1",
+   "best_chi2": 1995.1111716270327,
+   "dchi2_vs_lcdm": 573.0855724650949,
+   "okfrac": 0.9942333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_1_0.3",
+   "best_chi2": 2966.4768132534386,
+   "dchi2_vs_lcdm": 1544.4512140915008,
+   "okfrac": 0.03676666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_1_1",
+   "best_chi2": 13357798.774540918,
+   "dchi2_vs_lcdm": 13356376.748941757,
+   "okfrac": 0.002683333333333333,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_1_10",
+   "best_chi2": 13438254.712311,
+   "dchi2_vs_lcdm": 13436832.686711838,
+   "okfrac": 0.04371666666666667,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_1_3",
+   "best_chi2": 13434284.988553891,
+   "dchi2_vs_lcdm": 13432862.96295473,
+   "okfrac": 0.033433333333333336,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_30_0.03",
+   "best_chi2": 13438845.065153746,
+   "dchi2_vs_lcdm": 13437423.039554585,
+   "okfrac": 0.5027,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_30_0.1",
+   "best_chi2": 13438856.457025398,
+   "dchi2_vs_lcdm": 13437434.431426236,
+   "okfrac": 0.5027,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_30_0.3",
+   "best_chi2": 13438882.20754669,
+   "dchi2_vs_lcdm": 13437460.18194753,
+   "okfrac": 0.5027,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_30_1",
+   "best_chi2": 13438885.857695602,
+   "dchi2_vs_lcdm": 13437463.83209644,
+   "okfrac": 0.5027,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_30_10",
+   "best_chi2": 13438963.753171816,
+   "dchi2_vs_lcdm": 13437541.727572655,
+   "okfrac": 0.5027,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_30_3",
+   "best_chi2": 13438898.94210618,
+   "dchi2_vs_lcdm": 13437476.916507019,
+   "okfrac": 0.5027,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_3_0.03",
+   "best_chi2": 13392550.73803282,
+   "dchi2_vs_lcdm": 13391128.712433659,
+   "okfrac": 0.5012,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_3_0.1",
+   "best_chi2": 13421053.711129585,
+   "dchi2_vs_lcdm": 13419631.685530424,
+   "okfrac": 0.5012,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_3_0.3",
+   "best_chi2": 13433547.81558214,
+   "dchi2_vs_lcdm": 13432125.789982978,
+   "okfrac": 0.5012,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_3_1",
+   "best_chi2": 13437243.345592408,
+   "dchi2_vs_lcdm": 13435821.319993246,
+   "okfrac": 0.50115,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_3_10",
+   "best_chi2": 13438558.156643651,
+   "dchi2_vs_lcdm": 13437136.13104449,
+   "okfrac": 0.50115,
+   "identical_to_archive": true
+  },
+  {
+   "config": "smooth_3_3",
+   "best_chi2": 13438320.648335084,
+   "dchi2_vs_lcdm": 13436898.622735923,
+   "okfrac": 0.5011333333333333,
+   "identical_to_archive": true
+  }
+ ]
+}

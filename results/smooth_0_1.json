@@ -1,0 +1,20 @@
+{
+ "delta": 0.0,
+ "alpha": 1.0,
+ "NS": 20000,
+ "okfrac": 0.0,
+ "best": [
+  1e+99,
+  null
+ ],
+ "n_below_lcdm": 0,
+ "n_within10": 0,
+ "n_within100": 0,
+ "ntot": 60000,
+ "OL_rms": {
+  "0": NaN,
+  "1": NaN,
+  "1100": NaN
+ },
+ "frac_OL0_06_08": NaN
+}

@@ -1,0 +1,12 @@
+{
+ "lambda_h": 0.12938347743146458,
+ "V_EW_GeV4": 118880914.16162813,
+ "rho_Lambda_GeV4": 2.5176309760000005e-47,
+ "ratio": 4.721935632937974e+54,
+ "theta_for_beta1": 3.3705681040383297e-16,
+ "dTiPt_electron_frac": 3.278930610821758e-05,
+ "dBE_frac": 0.0008620504562533557,
+ "beta_max_unscreened_EP_electrons": 1.001033899568169e-05,
+ "beta_max_unscreened_cassini_universal": 0.003391164991562634,
+ "dlnv_max_methanol": 4.2857142857142857e-07
+}

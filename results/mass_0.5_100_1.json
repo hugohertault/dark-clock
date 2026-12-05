@@ -1,0 +1,25 @@
+{
+ "q": 0.5,
+ "mu": 100.0,
+ "alpha": 1.0,
+ "NS": 10000,
+ "ntot": 30000,
+ "okfrac": 0.0,
+ "best": [
+  1e+99,
+  null
+ ],
+ "n_below_lcdm": 0,
+ "n_within4": 0,
+ "n_within10": 0,
+ "n_within100": 0,
+ "OL_med_abs": {
+  "0": null,
+  "0.5": null,
+  "1": null,
+  "2": null,
+  "1100": null
+ },
+ "frac_OL0_06_08": null,
+ "good": []
+}

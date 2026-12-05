@@ -1,0 +1,24 @@
+{
+ "H": 0.5,
+ "A": 1.5,
+ "NS": 20000,
+ "ntot": 60000,
+ "okfrac": 0.0,
+ "best": [
+  1e+99,
+  null
+ ],
+ "n_below_lcdm": 0,
+ "n_below_w0wa": 0,
+ "n_within4": 0,
+ "n_within10": 0,
+ "n_within100": 0,
+ "OL_rms": {
+  "0": NaN,
+  "0.5": NaN,
+  "1": NaN,
+  "2": NaN,
+  "1100": NaN
+ },
+ "good": []
+}
