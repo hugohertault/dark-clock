@@ -11,9 +11,6 @@ Codes, symbolic derivations and simulations for the paper by H. Hertault (2026),
 📄 **Paper:** [`paper/dark_clock.pdf`](paper/dark_clock.pdf) (source [`paper/dark_clock.tex`](paper/dark_clock.tex)) ·
 🔁 **Reproduce:** [below](#reproduce) · 📊 **Results:** [table](#main-results-reproduced)
 
-The project was first called "Dark boson", hence the Python package name `darkboson`. `paper/dark_boson.tex` is the earlier
-French draft.
-
 <p align="center">
   <img src="figures/fig1_reconstruction_desi.png" width="90%" alt="Mimetic reconstruction of the DESI DR2 best fit">
   <br><em>The dark clock reproduces the DESI DR2 expansion exactly: the potential draws energy from the dust until
