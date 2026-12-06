@@ -99,9 +99,6 @@ Likelihood reference (reproduced to 10⁻² by `tests/`):
 | ΛCDM | 1422.03 | h = 0.6831, ω_c = 0.1197 |
 | w0wa | 1413.50 | w₀ = −0.849, w_a = −0.561 |
 
-To build the paper in the official Springer Nature format, copy `sn-jnl.cls` and `sn-mathphys-num.bst` from the Springer
-Nature LaTeX template into `paper/`; without them the file compiles with an equivalent `article` layout.
-
 ## Main results reproduced
 
 | Question | Result | Code |
