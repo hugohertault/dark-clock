@@ -6,6 +6,8 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\tcbset{colback=blue!3!white,colframe=blue!45!black,fonttitle=\bfseries,boxrule=0.6pt,arc=1mm,left=6pt,right=6pt}
 \graphicspath{{../figures/}}
 \emergencystretch=3em
 
@@ -54,22 +56,24 @@ Construction, confrontation with DESI DR2, and limits}
 \author*[1]{\fnm{Hugo} \sur{Hertault}}\email{hugohertault@yahoo.fr}
 \affil*[1]{\orgname{Independent researcher}}
 
-\abstract{We test whether the conformal mode of the metric, promoted to a physical variable, can account for dark matter and dark
-energy at once. A conformally coupled (chameleon) scalar fails at both. The consistent realisation is mimetic gravity, where
-a field $\varphi$ with $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1$ carries the conformal factor. This field is a
-clock, not a particle, and we call it the \emph{dark clock}: $\varphi$ is cosmic proper time, the part of the trace of
-Einstein's equations it releases is pressureless dust, and its potential $V(\varphi)$ is a dark energy exchanging energy with
-that dust. These ingredients are known; our contributions are quantitative. Against DESI DR2, Pantheon+ and Planck distance
-priors the dark clock reproduces the DESI-preferred expansion exactly ($\chi^2=1413.50$ versus $1422.03$ for $\Lambda$CDM)
-without a phantom, passes growth and lensing tests, and predicts about $3\%$ fewer massive clusters than an uncoupled
-$w_0w_a$ fluid. Inside haloes the clock flow forms caustics at the splashback radius and no known regularisation yields a
-viable, distinct core: the dark clock is an effective description of cold dark matter outside haloes. A
-$\gamma(\Box\varphi)^2$ term gives a small-scale cutoff that grows with time and the new bound
-$\gamma\lesssim1$--$2\times10^{-10}$. The model explains neither the value of $\Lambda$ nor the Hubble tension. No classical
-global condition linking $\Lambda$ to the dust fixes $\Omega_\Lambda/\Omega_c$ in a flat universe, natural values of the
-curvature invariant $\mu=\Omega_\Lambda\Omega_m^2/|\Omega_k|^3$ are excluded, and anthropic selection counted in clock time
-leaves a $2\sigma$ coincidence tension. Everpresent-$\Lambda$ variants and a mimetic Higgs portal are also ruled out. All
-codes and derivations are public.}
+\abstract{We study the mimetic field $\varphi$, defined by $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1$, as the conformal mode of the
+metric promoted to a physical variable, with the action
+$S=\int\dd^4x\sqrt{-g}\,[R/2+\lambda(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi+1)-V(\varphi)]$. The field is a clock
+($\varphi=t$) rather than a particle, and we call it the \emph{dark clock}: the constraint force $\varepsilon=-2\lambda$ is a
+pressureless dust that carries the part of the trace of Einstein's equations the conformal mode no longer enforces, and
+$V(\varphi)$ is a dark energy that exchanges energy with it through $\nabla_\mu(\varepsilon u^\mu)=-V'(\varphi)$. These
+ingredients are known; we derive their consequences quantitatively and confront them with DESI DR2 BAO, Pantheon+, Planck
+and small-scale data. Three results are new. (i) At fixed expansion history the energy exchange is invisible to linear
+growth and lensing, but massive-cluster counts are about $3\%$ lower than for an uncoupled $w_0w_a$ fluid, a target for
+Euclid and LSST. (ii) The clock flow necessarily forms caustics at the splashback radius of every halo, and no known
+regularisation gives a viable core distinct from cold dark matter; a $\gamma(\Box\varphi)^2$ term instead produces a
+small-scale cutoff that grows with time, which gives the bound $\gamma\lesssim1$--$2\times10^{-10}$ ($c_s\lesssim3$\,km/s).
+(iii) No classical relation between the two integration constants ($\Lambda$ and the dust amplitude) can fix
+$\Omega_\Lambda/\Omega_c$ in a flat universe; with curvature the only invariant is $\mu=\Omega_\Lambda\Omega_m^2/|\Omega_k|^3$,
+whose natural values are excluded at hundreds of $\sigma$. Among physically motivated potentials an axion-like
+$V_0[1+\cos(\varphi/f+\theta)]$ captures most of the DESI preference for evolving dark energy without a phantom
+($\Delta\chi^2=-6.7$ for two extra parameters). The model explains neither the value of $\Lambda$ nor the Hubble tension.
+All codes and symbolic derivations are public.}
 
 \keywords{mimetic gravity, conformal mode, unimodular gravity, dark energy, dark matter, cosmological constant}
 
@@ -119,41 +123,37 @@ That mimetic matter develops caustics~\cite{CapelaRamazanov2015,Mukohyama2009cau
 induce a sound speed and instabilities~\cite{CMV2014,Mirzagholi2015,Ramazanov2016,Firouzjahi2017,Langlois2018} is also
 known.
 
-\paragraph{New in this work} (to our knowledge, based on a non-exhaustive literature search):
+\paragraph{New in this work} (to our knowledge, based on a non-exhaustive literature search). The three main results are:
 \begin{enumerate}
-\item the \emph{explicitly mimetic} quantitative fit to DESI DR2 + Pantheon+ + Planck, with a systematic comparison of
-      potential families and an over-fitting diagnostic (section~\ref{sec:background}); it provides an explicit
-      Lagrangian realisation of the fluid of~\cite{KouLewis2025};
-\item the $-3\%$ signature in massive-cluster counts relative to $w_0w_a$ at fixed $H(z)$, from spherical collapse with
-      uniform injection (section~\ref{sec:structure});
-\item a quantitative account of where and when the clock becomes multivalued in haloes (outer caustic at the
-      splashback radius; half of the dark matter multi-stream by $z\approx15$--$25$), a comparison of all known
-      regularisations against core data, and the growing cutoff that gives $\gamma\lesssim1$--$2\times10^{-10}$
+\item \textbf{a cluster signature:} at the same $H(z)$, massive-cluster counts are about $3\%$ lower than for an uncoupled
+      $w_0w_a$ fluid, because the dust injected by the energy exchange is uniform per proper volume and largely misses
+      collapsed regions (section~\ref{sec:structure});
+\item \textbf{the clock inside haloes:} the outer caustic of the clock flow coincides with the splashback radius, half of the
+      dark matter is multi-stream by $z\approx15$--$25$, no known regularisation gives a viable and distinct core, and a
+      $\gamma(\Box\varphi)^2$ term gives a cutoff that grows with time and the bound $\gamma\lesssim1$--$2\times10^{-10}$
       (section~\ref{sec:haloes});
-\item a no-go for classical global conditions linking $\Lambda$ to the mimetic dust, the curvature invariant $\mu$ and its
-      exclusion, and the anthropic distribution of $\Lambda$ counted in clock time (section~\ref{sec:lambda});
-\item the Higgs portal in the mimetic framework, with its advantage (no fifth force, no LHC mixing) and its $10^{44}$
-      vacuum-energy fine-tuning, and the screening of a varying electron mass by $\Box\varphi$
-      (section~\ref{sec:rejected});
-\item a catalogue of everpresent-$\Lambda$ variants confronted with DESI DR2 (mean field, causal smoothing, fractional
-      noise, relaxation, non-linear energies), with a four-point structural no-go (section~\ref{sec:rejected}).
+\item \textbf{the integration constants and $\Lambda$:} a no-go for classical relations between $\Lambda$ and the dust
+      amplitude in a flat universe, the curvature invariant $\mu$ and its exclusion, and the anthropic distribution of
+      $\Lambda$ counted in clock time (section~\ref{sec:lambda}).
 \end{enumerate}
+In addition we give the explicitly mimetic fit of DESI DR2 + Pantheon+ + Planck with a comparison of potential families
+(section~\ref{sec:background}), an explicit Lagrangian realisation of the fluid of~\cite{KouLewis2025}, and, in
+appendix~\ref{sec:rejected}, three negative results: a catalogue of everpresent-$\Lambda$ variants confronted with DESI DR2
+with a structural no-go, the mimetic Higgs portal with its $10^{44}$ vacuum-energy cost, and Weyl rescaling with varying $G$.
 
 \paragraph{Summary of results.}
 \begin{itemize}
-\item A conformal scalar coupled to matter (chameleon) is consistent but provides neither dark matter nor dark energy
-      (section~\ref{sec:chameleon}).
 \item The dark clock is not a particle. Its ``dust'' is the released trace of Einstein's equations and its ``dark
       energy'' is its potential (sections~\ref{sec:mode} and~\ref{sec:construction}).
-\item It reproduces DESI exactly without a phantom, it is observationally equivalent to standard $w_0w_a$ at the
-      $1$--$2\%$ level, and it carries a $-3\%$ cluster signature (sections~\ref{sec:background}
+\item It can realise the DESI expansion without a phantom, it is observationally equivalent to standard $w_0w_a$ at the
+      $1$--$2\%$ level in growth and lensing, and it carries a $-3\%$ cluster signature (sections~\ref{sec:background}
       and~\ref{sec:structure}).
 \item Inside haloes it is at best cold dark matter: the clock is single-valued only outside the splashback radius
       (section~\ref{sec:haloes}).
 \item It explains neither the value of $\Lambda$, nor the Hubble tension, nor the $S_8$ tension
       (sections~\ref{sec:lambda} and~\ref{sec:tensions}). All attempts to fix $\Lambda$, whether by global conditions,
       quantum measures, curvature, or fluctuations of a discrete spacetime, fail for identifiable structural reasons
-      (sections~\ref{sec:lambda} and~\ref{sec:rejected}).
+      (section~\ref{sec:lambda} and appendix~\ref{sec:rejected}).
 \end{itemize}
 
 %=====================================================================
@@ -204,31 +204,9 @@ in which the conformal mode escapes the trace constraint}. This reading agrees w
 integration function in projectable Ho\v{r}ava--Lifshitz gravity~\cite{Mukohyama2009}, the unimodular--mimetic
 link~\cite{NOO2016,JV2018,HJV2020}, and a single conformal factor producing both mimetic dust and unimodular
 gravity~\cite{JSVY2023}. Our contribution is limited to the trace formulation and its explicit FLRW check. Section~\ref{sec:lambda}
-shows that relating the two integration constants does not by itself fix their ratio.
-
-%=====================================================================
-\section{First attempt: a conformal chameleon}\label{sec:chameleon}
-%=====================================================================
-
-The first realisation we tested treats $\Omega=A(\phi)$ as a dynamical scalar coupled to the trace of matter,
-$g^{\rm matter}_{\mu\nu}=A^2(\phi)\,g_{\mu\nu}$, with a Ratra--Peebles, symmetron or Hu--Sawicki $f(R)$ potential and
-chameleon screening to evade Solar-System tests (\code{analyses/01\_conformal\_chameleon}). The ghost is avoided (the
-field has a healthy kinetic term), screening works, and gravitational waves travel at $c$ (GW170817). However:
-\begin{itemize}
-\item \textbf{No dark matter.} A field oscillating with mass $m\propto\rho^{p}$ has mean equation of state
-$\langle w\rangle=p$ (checked by numerical WKB: $p=0,0.5,0.75,1.5$ give $w=0,0.5,0.75,1.5$). For a chameleon $p>0$, so
-the oscillations dilute faster than dust. The extra force is bounded by $G_{\rm eff}\le\frac43G$ and does not bend light,
-so it produces no lensing. It cannot replace dark matter.
-\item \textbf{No dark energy without $\Lambda$.} Without a cosmological constant the field accelerates the expansion only
-if its potential contains a scale $M^{4+n}\sim\rho_{\rm crit}$; with consistent screening, viable $f(R)$ models have
-$|w+1|<3\times10^{-4}$, indistinguishable from $\Lambda$.
-\item \textbf{Higgs coupling.} Coupling to the Higgs is equivalent to a conformal coupling to matter, because masses come
-from the vacuum expectation value $v$. It violates the equivalence principle beyond the MICROSCOPE bound
-($\beta_e\lesssim10^{-5}$) and brings in the electroweak vacuum energy $V_{\rm EW}\approx1.19\times10^{8}$\,GeV$^4$,
-i.e.\ $4.7\times10^{54}\rho_\Lambda$.
-\end{itemize}
-\emph{Conclusion:} an ordinary conformal scalar lives \emph{in} spacetime like any other field; it cannot play the role of
-the geometry itself. A construction is needed in which the conformal mode \emph{is} the variable.
+shows that relating the two integration constants does not by itself fix their ratio. A more naive realisation, a conformally
+coupled (chameleon) scalar, provides neither dark matter nor dark energy (appendix~\ref{sec:chameleon}): an ordinary scalar
+lives \emph{in} spacetime, whereas a construction is needed in which the conformal mode \emph{is} the variable.
 
 %=====================================================================
 \section{The dark clock: mimetic construction}\label{sec:construction}
@@ -255,7 +233,36 @@ freedom~\cite{DeruelleRua2014}. An equivalent formulation uses a Lagrange multip
 \begin{equation}\label{eq:action}
 S=\int\dd^4x\sqrt{-g}\Bigl[\frac{R}{2}+\lambda\bigl(g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi+1\bigr)-V(\varphi)\Bigr]+S_{\rm m}[g,\psi].
 \end{equation}
-Ordinary matter $\psi$ couples to $g$ only: there is \emph{no direct coupling} between $\varphi$ and matter.
+Ordinary matter $\psi$ couples to $g$ only: there is \emph{no direct coupling} between $\varphi$ and matter. Varying the
+$\varphi$ sector with respect to $g^{\mu\nu}$ on the constraint surface gives
+$T^{(\varphi)}_{\mu\nu}=-2\lambda\,\partial_\mu\varphi\,\partial_\nu\varphi-V g_{\mu\nu}$, which is the energy--momentum tensor of a dust
+of density $\varepsilon=-2\lambda$ plus a vacuum energy $V$. The full model is summarised below.
+
+\begin{tcolorbox}[title={The dark clock: action, field equations and potentials}]
+\textbf{Action} ($8\pi G=1$, signature $-+++$):
+\begin{equation*}
+S=\int\dd^4x\sqrt{-g}\Bigl[\frac{R}{2}+\lambda\bigl(g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi+1\bigr)-V(\varphi)
+\;\Bigl[+\tfrac{\gamma}{2}(\Box\varphi)^2\Bigr]\Bigr]+S_{\rm m}[g,\psi].
+\end{equation*}
+\textbf{Field equations} (with $u_\mu\equiv-\partial_\mu\varphi$ and $\varepsilon\equiv-2\lambda$, minimal model $\gamma=0$):
+\begin{align}
+\delta\lambda:&\quad g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1 \qquad\text{(clock: $\varphi$ is proper time)},\label{eq:box-clock}\\
+\delta g^{\mu\nu}:&\quad G_{\mu\nu}=T^{(\rm m)}_{\mu\nu}+\varepsilon\,u_\mu u_\nu-V(\varphi)\,g_{\mu\nu},\label{eq:box-einstein}\\
+\delta\varphi:&\quad \nabla_\mu\bigl(\varepsilon\,u^\mu\bigr)=-V'(\varphi)\qquad\text{(energy exchange)}.\label{eq:box-phi}
+\end{align}
+\textbf{Dark sector as a fluid:} $\rho_\varphi=\varepsilon+V$, $p_\varphi=-V$, $\;-1\le w_\varphi\le0$ for $\varepsilon,V\ge0$; the flow
+$u^\mu$ is geodesic and irrotational.\\[3pt]
+\textbf{Potentials studied} (section~\ref{sec:background}):
+\begin{itemize}\setlength\itemsep{1pt}
+\item $V=V_0$: exactly $\Lambda$CDM ($\varepsilon\propto a^{-3}$);
+\item benchmark $V=V_0\bigl[1+\cos(\varphi/f+\theta)\bigr]$: best fit $V_0=0.38\,\rho_{\rm crit,0}$, $f=0.39\,H_0^{-1}$,
+      $\theta=-1.38$, $\Delta\chi^2=-6.7$ relative to $\Lambda$CDM;
+\item power law, exponential, mass term and the scale-free $\alpha/\varphi^2$ (table~\ref{tab:pot});
+\item $V(t)$ reconstructed from any $H(z)$ (consistency check).
+\end{itemize}
+\textbf{Extension:} $\gamma\neq0$ gives the dust a sound speed $c_s^2=\gamma/(2-3\gamma)$; we find $\gamma\lesssim1$--$2\times10^{-10}$
+(section~\ref{sec:cutoff}).
+\end{tcolorbox}
 
 \subsection{Cosmological equations}
 
@@ -343,6 +350,18 @@ $z_{\rm drag}$ from the Hu--Sugiyama and Eisenstein--Hu fits, recalibrated on Pl
 The references are $\Lambda$CDM: $\chi^2=1422.03$ ($h=0.6831$, $\omega_c=0.1197$), and $w_0w_a$: $\chi^2=1413.50$
 ($w_0=-0.849\pm0.054$, $w_a=-0.56\pm0.20$), in agreement with the DESI DR2 analysis.
 
+\paragraph{Why distance priors suffice here.} Compressed CMB likelihoods are reliable when the model changes only the
+late-time background and leaves pre-recombination physics and early perturbations unchanged~\cite{Chen2019}. Both conditions
+hold for the dark clock. First, every potential we fit has $V\lesssim\rho_{\rm crit,0}$, i.e.\ $V/\rho_{\rm tot}\lesssim2\times10^{-9}$ at
+$z\approx1100$, so the expansion around recombination is that of $\Lambda$CDM with the same $\omega_c$ (the reconstruction
+of table~\ref{tab:recon} has $\varepsilon/\rho_c^{\rm std}=0.993$ already at $z=3$). Second, in the minimal model the dust has
+$c_s=0$ and $\delta V=0$ (section~\ref{sec:construction}), so its perturbations obey the CDM equations at all times before the
+exchange becomes active. The CMB therefore constrains the model only through the acoustic scale and the distance to last
+scattering, which $(R,\ell_A,\omega_b)$ encode. The approximation would fail for an early-time potential or a sizeable
+$\gamma$; for the former (section~\ref{sec:tensions}) we rely on published full-likelihood results, and for the latter the
+small-scale bound~\eqref{eq:gammabound} makes the CMB effect negligible. A full Boltzmann analysis remains desirable and is
+listed among the research directions.
+
 \paragraph{Model integration.} The background is integrated in $\ln a$ (4000--6000 steps, RK2) with the exact
 relation~\eqref{eq:exact} (\code{darkclock/mimetic.py}). Checks: constant $V$ gives $\chi^2=1422.01$; the
 integral~\eqref{eq:exact} is verified to $2\times10^{-3}$ for $V$ linear in $t$; the $\Lambda$CDM growth rate reproduces
@@ -355,7 +374,7 @@ original script did not record the best draw; their fractions of viable universe
 (\code{analyses/compare\_archive.py}).
 
 \paragraph{Limitations of the method.} Distance priors assume standard early physics and do not see the damping tail.
-They suffice for late dark energy but not for early modifications (sections~\ref{sec:tensions} and~\ref{sec:rejected}),
+They suffice for late dark energy but not for early modifications (section~\ref{sec:tensions} and appendix~\ref{sec:rejected}),
 for which we rely on the literature for quantitative statements. Section~\ref{sec:haloes} uses analytic and semi-analytic
 tools (spherical collapse, Zel'dovich statistics, linear theory, NFW profiles), not $N$-body simulations.
 
@@ -363,10 +382,12 @@ tools (spherical collapse, Zel'dovich statistics, linear theory, NFW profiles), 
 \section{Results I: the expansion}\label{sec:background}
 %=====================================================================
 
-\subsection{Exact reconstruction of the DESI signal}
+\subsection{Reconstruction of the DESI signal: a consistency check}
 
-The potential reconstructed from the best-fit $w_0w_a$ and inserted in the mimetic equations gives $\chi^2=1413.50$,
-identical to $w_0w_a$ (\code{analyses/07\_mimetic\_background/recon\_mimetic.py}). Figure~\ref{fig:recon} and
+Because $\varphi=t$, any expansion history can be realised by a suitable $V(t)$, so reproducing the best-fit $w_0w_a$
+background ($\chi^2=1413.50$, \code{analyses/07\_mimetic\_background/recon\_mimetic.py}) is true by construction and is not by
+itself evidence for the model. The non-trivial content of the reconstruction is that the required dust density stays
+positive at all times, so that the DESI expansion is realised by a single ghost-free field with $w_\varphi>-1$. Figure~\ref{fig:recon} and
 table~\ref{tab:recon} show the two regimes.
 
 \begin{figure}[t]
@@ -421,10 +442,16 @@ exact reconstruction & free function & $-8.5$ & $-0.85$\\\bottomrule
 \caption{$\Delta\chi^2$ of the mimetic potential families relative to $\Lambda$CDM (symlog scale).}\label{fig:pot}
 \end{figure}
 
-Table~\ref{tab:pot} and figure~\ref{fig:pot} summarise the central result of this section. The only scale-free potential,
+Table~\ref{tab:pot} and figure~\ref{fig:pot} summarise the central result of this section, which, unlike the
+reconstruction, is a genuine test: each family has a fixed functional form. The only scale-free potential,
 $V\propto1/\varphi^2$, which would be the mimetic analogue of Sorkin's $\Lambda\sim H^2$, is excluded: it keeps
-$V/\rho_{\rm crit}$ constant at all epochs. The axion-like potential captures most of the DESI preference ($-6.7$ against
-$-8.5$), but with two scales of order $H_0$. A narrow Gaussian bump does even better ($-13$ for a free width of about
+$V/\rho_{\rm crit}$ constant at all epochs. The benchmark is the axion-like potential
+\begin{equation}\label{eq:cosine}
+V(\varphi)=V_0\Bigl[1+\cos\Bigl(\frac{\varphi}{f}+\theta\Bigr)\Bigr],\qquad V_0=0.38\,\rho_{\rm crit,0},\quad f=0.39\,H_0^{-1},\quad \theta=-1.38,
+\end{equation}
+which captures most of the DESI preference ($\Delta\chi^2=-6.7$ against $-8.5$ for the free reconstruction). It has two
+parameters beyond $\Lambda$CDM ($f$ and $\theta$; $V_0$ replaces $\Lambda$), so $\Delta{\rm AIC}=-2.7$: a mild preference,
+comparable to that for $w_0w_a$ itself, obtained with two scales of order $H_0$. A narrow Gaussian bump does even better ($-13$ for a free width of about
 30\,Myr), a sign of over-fitting the noise (\code{bump\_check.py}).
 
 \begin{remark}
@@ -624,7 +651,7 @@ simulation is needed to quantify the observable effect.
 \paragraph{Relation to the CMB bound on $c_s^2$.} The Planck bound on the sound speed of generalised dark matter,
 $c_s^2<3.2\times10^{-6}$~\cite{KoppSkordisThomas2016}, comes from CMB scales only. Small-scale structure constrains much
 smaller scales and gives the much stronger~\eqref{eq:gammabound}. The two are consistent and the strictest applies; we use
-$c_s^2\lesssim10^{-10}$ wherever a sound speed of the dust matters (sections~\ref{sec:tensions} and~\ref{sec:rejected}).
+$c_s^2\lesssim10^{-10}$ wherever a sound speed of the dust matters (section~\ref{sec:tensions} and appendix~\ref{sec:rejected}).
 
 \subsection{Consequences}
 
@@ -634,7 +661,7 @@ streams is $\Delta\varphi/t\sim|\Phi|/c^2-v^2/2c^2\sim10^{-6}$ (galaxies) to $10
 $V(\varphi)$ differs between streams by $\dot V\Delta\varphi$, which is negligible. Uniform injection is justified to this
 order.
 \item \textbf{Screening by $\Box\varphi$ fails twice.} $\Box\varphi$ diverges on every caustic, thousands of surfaces per
-halo, and is not even defined in the multi-stream regime (section~\ref{sec:higgs}).
+halo, and is not even defined in the multi-stream regime (appendix~\ref{sec:higgs}).
 \item \textbf{Reformulation.} The dark clock is an effective description of cold dark matter in the single-stream regime,
 i.e.\ on large scales and outside haloes; ``$\varphi=$ cosmic time'' holds outside the splashback radius.
 \end{itemize}
@@ -661,7 +688,7 @@ $\Omega_\Lambda/\Omega_c$ depends only on the epoch of observation; today $x_0=1
 ($\varphi$ initial, final or at a bounce) changes nothing, because in flat space the value of $\varphi$ and the
 normalisation of $a$ are arbitrary. The coincidence problem is thus the question of why we observe at $x\approx1$, a
 question about observers rather than constants. A time-dependent condition ($\Lambda$ tracking the age, as for Sorkin) gives
-constant $\Omega_\Lambda$, which is excluded (section~\ref{sec:sorkin}). Table~\ref{tab:global} lists the conditions tested
+constant $\Omega_\Lambda$, which is excluded (appendix~\ref{sec:sorkin}). Table~\ref{tab:global} lists the conditions tested
 (\code{analyses/13\_lambda\_global}).
 
 \begin{table}[t]\centering\small
@@ -676,7 +703,7 @@ Full causal-diamond 4-volume & $\Lambda\sqrt V=16.9$ for every $\Lambda$ & no in
 \caption{Classical global conditions between $\Lambda$ and the mimetic dust.}\label{tab:global}
 \end{table}
 
-The past-cone result deserves emphasis: it reproduces exactly the $\Lambda_0\sqrt{V_0}=0.74$ of section~\ref{sec:sorkin},
+The past-cone result deserves emphasis: it reproduces exactly the $\Lambda_0\sqrt{V_0}=0.74$ of appendix~\ref{sec:sorkin},
 which validates both computations, and it shows that this number is not a prediction of the value of $\Lambda$ but a
 restatement of the coincidence.
 
@@ -799,83 +826,15 @@ scales.}\label{fig:s8}
 \end{figure}
 
 %=====================================================================
-\section{Rejected directions}\label{sec:rejected}
+\section{Other directions tested}\label{sec:othertested}
 %=====================================================================
 
-\subsection{Sorkin's fluctuating $\Lambda$}\label{sec:sorkin}
-
-In unimodular gravity $\Lambda$ and the 4-volume $V$ are conjugate. If spacetime is a causal set of $N=V/\ell_P^4$ elements,
-Poisson fluctuations $\Delta N\sim\sqrt N$ give $\Lambda\sim\pm1/\sqrt V$~\cite{ADGS2004}, whose basic versions are
-disfavoured by supernovae and the CMB~\cite{ZAS2017,DNY2023}. Our contribution is the test against DESI DR2 and a systematic
-exploration of dynamics that might rescue it. With $V$ the 4-volume of the causal past we find $\Lambda_0\sqrt{V_0}=0.74$ in the
-best-fit $\Lambda$CDM: the order of magnitude is right without 122 orders of tuning. Section~\ref{sec:global} shows, however,
-that $\Lambda\sqrt V$ is a monotonic function of the epoch, so this is the coincidence itself rather than a prediction. All
-dynamics tested fail (table~\ref{tab:sorkin}, figure~\ref{fig:sorkin}).
-
-\begin{table}[t]\centering\small
-\begin{tabular}{p{4.3cm}p{4.3cm}p{5.8cm}}\toprule
-Variant & Result & Reason\\\midrule
-standard Sorkin (raw noise) & best $\Delta\chi^2=+664$ ($+279$ if $\Lambda$ is switched off before $z=10$) & $\Omega_\Lambda$ fluctuates at $O(1)$ at all epochs\\
-mean field $\Lambda=KV^{-p}$ & $p=0.003\pm0.009$; $p=\frac12$ excluded & $\Lambda\propto H^2$ in each era\\
-causal smoothing with memory $\delta$ & best $\Delta\chi^2=+573$ & $\mathrm{Var}\propto1/[\delta(2-\delta)]$, $O(1)$ reduction\\
-unimodular diffusion & $\Delta\chi^2=-1.1$ & compatible, but $\Lambda$ no longer predicted\\
-fractional noise $H<\frac12$ & $\Delta\chi^2>3\times10^5$ & $\sigma_\Omega\propto t^{4H-2}$: wrong direction\\
-persistent noise $H\ge0.8$ & rare viable draws (best $\Delta\chi^2=-2.7$) & amplitude tuned to $10^{-73}$--$10^{-109}$\\
-field mass / relaxation & best $\Delta\chi^2=+157$ & switches off the past, mean still zero\\
-quadratic energy & $\Lambda$ too small by $10^{122}$ & $\langle\Delta N^2\rangle/V^2\sim1/V$\\
-energy in $|\delta|$ & excluded & $\Omega_\Lambda$ identical at all epochs\\\bottomrule
-\end{tabular}
-\caption{Everpresent-$\Lambda$ variants (\code{analyses/02}--\code{06}, about 2.8 million simulated cosmologies).}\label{tab:sorkin}
-\end{table}
-
-\begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{fig4_sorkin}
-\caption{(a) Realisations of Sorkin's $\Lambda$ ($\alpha=0.1$): $\Omega_\Lambda$ changes sign from one Hubble time to the next.
-(b) $\Delta\chi^2$ of the mean field $\Lambda\propto V^{-p}$.}\label{fig:sorkin}
-\end{figure}
-
-\paragraph{The structural no-go} (\code{d05\_sorkin\_scalings.py}).
-\begin{enumerate}
-\item The $1/\sqrt N$ scaling comes from a linear, signed quantity. Any positive-definite quantity built from the noise gives
-$1/N\sim10^{-243}$.
-\item A linearly smoothed signed quantity has zero mean: smoothing erases the magnitude together with the fluctuations. For
-exponential smoothing with memory $\delta$ in $\ln V$, $V\,\mathrm{Var}(\Lambda_s)/\alpha^2=1/[\delta(2-\delta)]\ge1$.
-\item The typical value $|\Delta N|/V\propto1/\sqrt V\propto H^2$ tracks the critical density in each era:
-$\Lambda/H^2=9(1+w)^2/4$ is constant, which the data exclude.
-\item An integrated source is smooth and compatible, but its magnitude depends on a free rate and starting epoch.
-\end{enumerate}
-Escaping this dilemma would require a late time scale, which reintroduces the coincidence.
-
-\subsection{Higgs portal and a varying electron mass}\label{sec:higgs}
-
-The only single-field mechanism that moves $H_0$ is an electron mass larger by $\sim0.8\%$ at recombination, via
-$g(\varphi)|H|^2$. The literature gives $H_0=69.4\pm0.7$ (tension reduced to $3.4\sigma$)~\cite{me2025}. The mimetic
-framework brings a genuine advantage: no fifth force and no LHC mixing, since $\varphi$ does not propagate. However
-(\code{d04\_vacuum\_energy.py}):
-\begin{itemize}
-\item at fixed $\lambda_H$, $\delta V_{\min}/V_{\min}=4\,\delta v/v$, i.e.\ $\Delta V\approx3.8\times10^6$\,GeV$^4$ for $\delta
-v/v=0.8\%$, about $2\times10^{44}$ times the total density at $z=1090$;
-\item unimodular gravity absorbs only the constant part of $V$: with energy exchange, $\frac{\dd}{\dd t}[3H^2-\rho_m-V]=0$, so any
-\emph{variation} of $V$ gravitates;
-\item sequestering cancels the spacetime average, dominated by late times, not a transient bump;
-\item switching off before $z\approx1$ (methanol at $z=0.89$: $|\Delta\mu/\mu|\lesssim3\times10^{-7}$~\cite{Bagdonaite2015}) is
-achieved in the mimetic framework neither by a Damour--Polyakov attractor (too slow by a factor $\ge100$) nor by a coupling to
-density or Ricci curvature (the molecular clouds measured have the density of the universe at recombination). Only
-$\Box\varphi$, which vanishes in bound systems, achieves it, but it turns the vacuum energy into a $\gamma_{\rm eff}(\Box\varphi)^2$
-term with $\gamma_{\rm eff}\sim10^{44}$, versus the bound~\eqref{eq:gammabound}; moreover $\Box\varphi$ diverges on caustics
-(section~\ref{sec:haloes}). Other screening mechanisms exist outside the mimetic framework~\cite{AxiHiggs2021,Solomon2022}; the
-vacuum-energy cost is probably generic to any model that varies the Higgs vacuum expectation value.
-\end{itemize}
-
-\subsection{Weyl rescaling and varying $G$}
-
-If all masses and $M_{\rm Pl}$ vary together, $V/m^4$ is invariant (\code{d04}, part c): this is a gauge with no observable
-effect, as Dicke noted~\cite{Dicke1962}. If only masses stay fixed in the Jordan frame, the constant vacuum energy is absorbed
-once and for all, a genuine conceptual gain, but the observable becomes $\Delta G/G$. Reaching SH0ES needs $G$ larger by
-$16$--$18\%$ at recombination, excluded by BBN ($\le4\%$), the damping tail and $\dot G/G$. With screening by $\Box\varphi$, the
-induced term gives the dust $c_s^2\approx\delta/6$ (with $\delta=\Delta G/G$). The CMB alone requires
-$c_s^2<3.2\times10^{-6}$~\cite{KoppSkordisThomas2016}, hence $\delta\lesssim2\times10^{-5}$; small-scale structure requires
-$c_s^2\lesssim10^{-10}$ (section~\ref{sec:cutoff}), hence $\delta\lesssim10^{-9}$. Either way the effect on $H_0$ vanishes.
+Three further attempts to fix the value of $\Lambda$ or to move $H_0$ with the conformal mode were tested and failed; they are
+documented in appendix~\ref{sec:rejected}. (i) Sorkin's everpresent $\Lambda$ gives the right order of magnitude,
+$\Lambda_0\sqrt{V_0}=0.74$, but every dynamical version is excluded by DESI DR2, for structural reasons summarised in a
+four-point no-go; section~\ref{sec:global} shows that this number restates the coincidence. (ii) A mimetic Higgs portal that
+raises $m_e$ by $0.8\%$ at recombination avoids fifth forces but costs a $10^{44}$ fine-tuning of the vacuum energy.
+(iii) Weyl rescaling turns the problem into a varying $G$, excluded by BBN and the small-scale bound on $c_s^2$.
 
 %=====================================================================
 \section{Discussion}\label{sec:discussion}
@@ -966,6 +925,109 @@ computer-algebra derivation scripts and a test suite.
 
 %=====================================================================
 \begin{appendices}
+%=====================================================================
+\section{A conformal chameleon does not work}\label{sec:chameleon}
+%=====================================================================
+
+The first realisation we tested treats $\Omega=A(\phi)$ as a dynamical scalar coupled to the trace of matter,
+$g^{\rm matter}_{\mu\nu}=A^2(\phi)\,g_{\mu\nu}$, with a Ratra--Peebles, symmetron or Hu--Sawicki $f(R)$ potential and
+chameleon screening to evade Solar-System tests (\code{analyses/01\_conformal\_chameleon}). The ghost is avoided (the
+field has a healthy kinetic term), screening works, and gravitational waves travel at $c$ (GW170817). However:
+\begin{itemize}
+\item \textbf{No dark matter.} A field oscillating with mass $m\propto\rho^{p}$ has mean equation of state
+$\langle w\rangle=p$ (checked by numerical WKB: $p=0,0.5,0.75,1.5$ give $w=0,0.5,0.75,1.5$). For a chameleon $p>0$, so
+the oscillations dilute faster than dust. The extra force is bounded by $G_{\rm eff}\le\frac43G$ and does not bend light,
+so it produces no lensing. It cannot replace dark matter.
+\item \textbf{No dark energy without $\Lambda$.} Without a cosmological constant the field accelerates the expansion only
+if its potential contains a scale $M^{4+n}\sim\rho_{\rm crit}$; with consistent screening, viable $f(R)$ models have
+$|w+1|<3\times10^{-4}$, indistinguishable from $\Lambda$.
+\item \textbf{Higgs coupling.} Coupling to the Higgs is equivalent to a conformal coupling to matter, because masses come
+from the vacuum expectation value $v$. It violates the equivalence principle beyond the MICROSCOPE bound
+($\beta_e\lesssim10^{-5}$) and brings in the electroweak vacuum energy $V_{\rm EW}\approx1.19\times10^{8}$\,GeV$^4$,
+i.e.\ $4.7\times10^{54}\rho_\Lambda$.
+\end{itemize}
+\emph{Conclusion:} an ordinary conformal scalar lives \emph{in} spacetime like any other field; it cannot play the role of
+the geometry itself. A construction is needed in which the conformal mode \emph{is} the variable.
+
+%=====================================================================
+\section{Rejected directions}\label{sec:rejected}
+%=====================================================================
+
+\subsection{Sorkin's fluctuating $\Lambda$}\label{sec:sorkin}
+
+In unimodular gravity $\Lambda$ and the 4-volume $V$ are conjugate. If spacetime is a causal set of $N=V/\ell_P^4$ elements,
+Poisson fluctuations $\Delta N\sim\sqrt N$ give $\Lambda\sim\pm1/\sqrt V$~\cite{ADGS2004}, whose basic versions are
+disfavoured by supernovae and the CMB~\cite{ZAS2017,DNY2023}. Our contribution is the test against DESI DR2 and a systematic
+exploration of dynamics that might rescue it. With $V$ the 4-volume of the causal past we find $\Lambda_0\sqrt{V_0}=0.74$ in the
+best-fit $\Lambda$CDM: the order of magnitude is right without 122 orders of tuning. Section~\ref{sec:global} shows, however,
+that $\Lambda\sqrt V$ is a monotonic function of the epoch, so this is the coincidence itself rather than a prediction. All
+dynamics tested fail (table~\ref{tab:sorkin}, figure~\ref{fig:sorkin}).
+
+\begin{table}[t]\centering\small
+\begin{tabular}{p{4.3cm}p{4.3cm}p{5.8cm}}\toprule
+Variant & Result & Reason\\\midrule
+standard Sorkin (raw noise) & best $\Delta\chi^2=+664$ ($+279$ if $\Lambda$ is switched off before $z=10$) & $\Omega_\Lambda$ fluctuates at $O(1)$ at all epochs\\
+mean field $\Lambda=KV^{-p}$ & $p=0.003\pm0.009$; $p=\frac12$ excluded & $\Lambda\propto H^2$ in each era\\
+causal smoothing with memory $\delta$ & best $\Delta\chi^2=+573$ & $\mathrm{Var}\propto1/[\delta(2-\delta)]$, $O(1)$ reduction\\
+unimodular diffusion & $\Delta\chi^2=-1.1$ & compatible, but $\Lambda$ no longer predicted\\
+fractional noise $H<\frac12$ & $\Delta\chi^2>3\times10^5$ & $\sigma_\Omega\propto t^{4H-2}$: wrong direction\\
+persistent noise $H\ge0.8$ & rare viable draws (best $\Delta\chi^2=-2.7$) & amplitude tuned to $10^{-73}$--$10^{-109}$\\
+field mass / relaxation & best $\Delta\chi^2=+157$ & switches off the past, mean still zero\\
+quadratic energy & $\Lambda$ too small by $10^{122}$ & $\langle\Delta N^2\rangle/V^2\sim1/V$\\
+energy in $|\delta|$ & excluded & $\Omega_\Lambda$ identical at all epochs\\\bottomrule
+\end{tabular}
+\caption{Everpresent-$\Lambda$ variants (\code{analyses/02}--\code{06}, about 2.8 million simulated cosmologies).}\label{tab:sorkin}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig4_sorkin}
+\caption{(a) Realisations of Sorkin's $\Lambda$ ($\alpha=0.1$): $\Omega_\Lambda$ changes sign from one Hubble time to the next.
+(b) $\Delta\chi^2$ of the mean field $\Lambda\propto V^{-p}$.}\label{fig:sorkin}
+\end{figure}
+
+\paragraph{The structural no-go} (\code{d05\_sorkin\_scalings.py}).
+\begin{enumerate}
+\item The $1/\sqrt N$ scaling comes from a linear, signed quantity. Any positive-definite quantity built from the noise gives
+$1/N\sim10^{-243}$.
+\item A linearly smoothed signed quantity has zero mean: smoothing erases the magnitude together with the fluctuations. For
+exponential smoothing with memory $\delta$ in $\ln V$, $V\,\mathrm{Var}(\Lambda_s)/\alpha^2=1/[\delta(2-\delta)]\ge1$.
+\item The typical value $|\Delta N|/V\propto1/\sqrt V\propto H^2$ tracks the critical density in each era:
+$\Lambda/H^2=9(1+w)^2/4$ is constant, which the data exclude.
+\item An integrated source is smooth and compatible, but its magnitude depends on a free rate and starting epoch.
+\end{enumerate}
+Escaping this dilemma would require a late time scale, which reintroduces the coincidence.
+
+\subsection{Higgs portal and a varying electron mass}\label{sec:higgs}
+
+The only single-field mechanism that moves $H_0$ is an electron mass larger by $\sim0.8\%$ at recombination, via
+$g(\varphi)|H|^2$. The literature gives $H_0=69.4\pm0.7$ (tension reduced to $3.4\sigma$)~\cite{me2025}. The mimetic
+framework brings a genuine advantage: no fifth force and no LHC mixing, since $\varphi$ does not propagate. However
+(\code{d04\_vacuum\_energy.py}):
+\begin{itemize}
+\item at fixed $\lambda_H$, $\delta V_{\min}/V_{\min}=4\,\delta v/v$, i.e.\ $\Delta V\approx3.8\times10^6$\,GeV$^4$ for $\delta
+v/v=0.8\%$, about $2\times10^{44}$ times the total density at $z=1090$;
+\item unimodular gravity absorbs only the constant part of $V$: with energy exchange, $\frac{\dd}{\dd t}[3H^2-\rho_m-V]=0$, so any
+\emph{variation} of $V$ gravitates;
+\item sequestering cancels the spacetime average, dominated by late times, not a transient bump;
+\item switching off before $z\approx1$ (methanol at $z=0.89$: $|\Delta\mu/\mu|\lesssim3\times10^{-7}$~\cite{Bagdonaite2015}) is
+achieved in the mimetic framework neither by a Damour--Polyakov attractor (too slow by a factor $\ge100$) nor by a coupling to
+density or Ricci curvature (the molecular clouds measured have the density of the universe at recombination). Only
+$\Box\varphi$, which vanishes in bound systems, achieves it, but it turns the vacuum energy into a $\gamma_{\rm eff}(\Box\varphi)^2$
+term with $\gamma_{\rm eff}\sim10^{44}$, versus the bound~\eqref{eq:gammabound}; moreover $\Box\varphi$ diverges on caustics
+(section~\ref{sec:haloes}). Other screening mechanisms exist outside the mimetic framework~\cite{AxiHiggs2021,Solomon2022}; the
+vacuum-energy cost is probably generic to any model that varies the Higgs vacuum expectation value.
+\end{itemize}
+
+\subsection{Weyl rescaling and varying $G$}
+
+If all masses and $M_{\rm Pl}$ vary together, $V/m^4$ is invariant (\code{d04}, part c): this is a gauge with no observable
+effect, as Dicke noted~\cite{Dicke1962}. If only masses stay fixed in the Jordan frame, the constant vacuum energy is absorbed
+once and for all, a genuine conceptual gain, but the observable becomes $\Delta G/G$. Reaching SH0ES needs $G$ larger by
+$16$--$18\%$ at recombination, excluded by BBN ($\le4\%$), the damping tail and $\dot G/G$. With screening by $\Box\varphi$, the
+induced term gives the dust $c_s^2\approx\delta/6$ (with $\delta=\Delta G/G$). The CMB alone requires
+$c_s^2<3.2\times10^{-6}$~\cite{KoppSkordisThomas2016}, hence $\delta\lesssim2\times10^{-5}$; small-scale structure requires
+$c_s^2\lesssim10^{-10}$ (section~\ref{sec:cutoff}), hence $\delta\lesssim10^{-9}$. Either way the effect on $H_0$ vanishes.
+
 
 \section{Verified derivations}\label{app:derivations}
 %=====================================================================
