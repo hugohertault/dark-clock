@@ -75,6 +75,8 @@ analyses/           one analysis per section of the paper
   14_lambda_quantum           quantum measures and observer selection in clock time
   15_lambda_curvature         curvature invariant μ
   16_mimetic_halos            caustics (spherical, Zel'dovich), regularisations, halo profiles, γ cutoff
+  17_negative_well            negative potential well with CLASS + Planck-lite (supplementary, needs CLASS)
+  18_fphi_R                   non-minimal coupling F(φ)R and H₀ (supplementary)
 results/            JSON outputs of every analysis (plus the archive of the 4 December 2026 scans)
 figures/            paper figures (make_figures.py)
 paper/              LaTeX source and PDF
@@ -113,7 +115,8 @@ Likelihood reference (reproduced to 10⁻² by `tests/`):
 | Global conditions on Λ | C unphysical in flat space; sequestering, null action (Δχ² = +267), closed mass excluded; 4-volumes tautological | `13/` |
 | Quantum Λ / anthropic | Hartle–Hawking and Vilenkin excluded; flat prior gives ρ_Λ ≈ 10–30 × observed, coincidence at 2σ | `14/` |
 | Curvature invariant μ | natural values excluded at 370–940σ; data need μ ~ 10⁶–10⁹ | `15/` |
-| Hubble tension | H₀ ≤ 69.2 (late), ≤ 68.4 (early): not resolved | `10/` |
+| Hubble tension | H₀ ≤ 69.2 (late), ≤ 68.4 (early bump), ≤ 68.5 (negative well, CLASS): not resolved | `10/`, `17/` |
+| F(φ)R coupling | H₀ = 69.6 ± 0.8, tension reduced to 2.6σ | `18/` |
 | Sorkin's Λ | right order of magnitude (Λ₀√V₀ = 0.74) but excluded in every form | `02/`–`06/` |
 | Higgs portal | 10⁴⁴ vacuum-energy fine-tuning | `11/`, `derivations/d04` |
 

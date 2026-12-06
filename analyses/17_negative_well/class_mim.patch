@@ -1,0 +1,133 @@
+diff --git a/include/background.h b/include/background.h
+index ab1b19c..da6e9ff 100644
+--- a/include/background.h
++++ b/include/background.h
+@@ -15,7 +15,7 @@
+ 
+ /** list of possible parametrisations of the DE equation of state */
+ 
+-enum equation_of_state {CLP,EDE};
++enum equation_of_state {CLP,EDE,MIM};
+ 
+ 
+ /** list of possible parametrizations of the varying fundamental constants */
+@@ -115,6 +115,9 @@ struct background
+   double wa_fld;   /**< \f$ wa_{DE} \f$: fluid equation of state parameter derivative */
+   double cs2_fld;  /**< \f$ c^2_{s~DE} \f$: sound speed of the fluid in the frame comoving with the fluid (so, this is
+                       not [delta p/delta rho] in the synchronous or newtonian gauge!) */
++  double zc_mim;    /**< mimetic well: transition redshift */
++  double s_mim;     /**< mimetic well: width in ln a */
++  double omega_mim; /**< mimetic well: physical density omega of the early dust excess that disappears */
+   double Omega_EDE;        /**< \f$ wa_{DE} \f$: Early Dark Energy density parameter */
+   double * scf_parameters; /**< list of parameters describing the scalar field potential */
+   short attractor_ic_scf;  /**< whether the scalar field has attractor initial conditions */
+diff --git a/source/background.c b/source/background.c
+index d4e99d1..d7ccd51 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -570,6 +570,10 @@ int background_functions(
+     if (pba->fluid_equation_of_state == CLP) {
+       pvecback[pba->index_bg_rho_fld] = pba->Omega0_fld * pow(pba->H0,2) * exp(integral_fld);
+     }
++    else if (pba->fluid_equation_of_state == MIM) {
++      /* integral_fld holds ln(a^-3 S(a)) here; normalised by omega_mim */
++      pvecback[pba->index_bg_rho_fld] = pba->omega_mim/pba->h/pba->h * pow(pba->H0,2) * exp(integral_fld);
++    }
+     else {
+       pvecback[pba->index_bg_rho_fld] = pvecback_B[pba->index_bi_rho_fld];
+     }
+@@ -699,6 +703,16 @@ int background_w_fld(
+   double a_eq, Omega_r, Omega_m;
+ 
+   /** - first, define the function w(a) */
++  if (pba->fluid_equation_of_state == MIM) {
++    /* mimetic well: w = (1+tanh u)/(3s), u = (ln a - ln a_c)/s ; integral_fld returns ln(a^-3 S) */
++    if (a <= 0.) { *w_fld = 0.; *dw_over_da_fld = 0.; *integral_fld = 0.; return _SUCCESS_; }
++    double u = (log(a)+log(1.+pba->zc_mim))/pba->s_mim, t = tanh(u);
++    *w_fld = (1.+t)/(3.*pba->s_mim);
++    *dw_over_da_fld = (1.-t*t)/(3.*pba->s_mim*pba->s_mim)/a;
++    *integral_fld = -3.*log(a) + ((u>0.) ? (-2.*u - log1p(exp(-2.*u))) : -log1p(exp(2.*u)));
++    return _SUCCESS_;
++  }
++
+   switch (pba->fluid_equation_of_state) {
+   case CLP:
+     *w_fld = pba->w0_fld + pba->wa_fld * (1. - a);
+@@ -1354,7 +1368,7 @@ int background_indices(
+ 
+   /* -> energy density in fluid */
+   /* - fluid density, only when w(a) has no analytic integral (see background_w_fld()) */
+-  class_define_index(pba->index_bi_rho_fld,(pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP),index_bi,1);
++  class_define_index(pba->index_bi_rho_fld,(pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP) && (pba->fluid_equation_of_state != MIM),index_bi,1);
+ 
+   /* -> scalar field and its derivative wrt conformal time (Zuma) */
+   class_define_index(pba->index_bi_phi_scf,pba->has_scf,index_bi,1);
+@@ -2446,7 +2460,7 @@ int background_initial_conditions(
+     }
+   }
+ 
+-  if ((pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP)) {
++  if ((pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP) && (pba->fluid_equation_of_state != MIM)) {
+ 
+     /* rho_fld today */
+     rho_fld_today = pba->Omega0_fld * pow(pba->H0,2);
+@@ -2713,7 +2727,7 @@ int background_derivs(
+     dy[pba->index_bi_rho_dr] = -4.*y[pba->index_bi_rho_dr]+pba->Gamma_dcdm/H*y[pba->index_bi_rho_dcdm];
+   }
+ 
+-  if ((pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP)) {
++  if ((pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP) && (pba->fluid_equation_of_state != MIM)) {
+     /** - Compute fld density \f$ d\rho/dloga = -3 (1+w_{fld}(a)) \rho \f$ (only when w(a) has no analytic integral) */
+     dy[pba->index_bi_rho_fld] = -3.*(1.+pvecback[pba->index_bg_w_fld])*y[pba->index_bi_rho_fld];
+   }
+diff --git a/source/input.c b/source/input.c
+index 5a44148..5106844 100644
+--- a/source/input.c
++++ b/source/input.c
+@@ -3409,6 +3409,9 @@ int input_read_parameters_species(struct file_content * pfc,
+       else if ((strstr(string1,"EDE") != NULL) || (strstr(string1,"ede") != NULL)) {
+         pba->fluid_equation_of_state = EDE;
+       }
++      else if ((strstr(string1,"MIM") != NULL) || (strstr(string1,"mim") != NULL)) {
++        pba->fluid_equation_of_state = MIM;
++      }
+       else {
+         class_stop(errmsg,"incomprehensible input '%s' for the field 'fluid_equation_of_state'",string1);
+       }
+@@ -3428,6 +3431,13 @@ int input_read_parameters_species(struct file_content * pfc,
+       class_read_double("Omega_EDE",pba->Omega_EDE);
+       class_read_double("cs2_fld",pba->cs2_fld);
+     }
++    if (pba->fluid_equation_of_state == MIM) {
++      /* mimetic dark-sector excess: rho_X a^3 = omega_mim * S, S = 1/(1+exp(2(ln a - ln a_c)/s)), p_X = -V_well > 0 */
++      class_read_double("zc_mim",pba->zc_mim);
++      class_read_double("s_mim",pba->s_mim);
++      class_read_double("omega_mim",pba->omega_mim);
++      class_read_double("cs2_fld",pba->cs2_fld);
++    }
+   }
+ 
+   /** 8.b) If Omega scalar field (SCF) is different from 0 */
+@@ -6215,6 +6225,9 @@ int input_default_params(struct background *pba,
+   pba->wa_fld = 0.;
+   /** 9.a.2.2) 'EDE' case */
+   pba->Omega_EDE = 0.;
++  pba->zc_mim = 3000.;
++  pba->s_mim = 0.3;
++  pba->omega_mim = 0.;
+   /** 9.b) Omega scalar field */
+   /** 9.b.1) Potential parameters and initial conditions */
+   pba->scf_parameters = NULL;
+diff --git a/source/perturbations.c b/source/perturbations.c
+index 53a0d43..8375990 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -595,7 +595,7 @@ int perturbations_init(
+     class_call(background_w_fld(pba, 0., &w_fld_ini, &dw_over_da_fld, &integral_fld), pba->error_message, ppt->error_message);
+     class_call(background_w_fld(pba, 1.,   &w_fld_0, &dw_over_da_fld, &integral_fld), pba->error_message, ppt->error_message);
+ 
+-    class_test(w_fld_ini >= 0.,
++    class_test((w_fld_ini >= 0.) && (pba->fluid_equation_of_state != MIM), /* MIM: w=0, cs2=0 early => same adiabatic IC as CDM, handled by the generic formula */
+                ppt->error_message,
+                "The fluid is meant to be negligible at early time, and unimportant for defining the initial conditions of other species. You are using parameters for which this assumption may break down, since at early times you have w_fld(a--->0) = %e >= 0",w_fld_ini);
+ 

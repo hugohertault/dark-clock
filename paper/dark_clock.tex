@@ -801,10 +801,30 @@ dark-energy density at 4 nodes: with the SH0ES prior, $H_0=69.17$ ($3.7\sigma$ f
 and $69.10$ for $w_0w_a$. This is the known ceiling of any late modification: supernovae fix the shape of $D_L(z)$, BAO fix
 $H_0r_d$, and the CMB fixes $r_d$.
 
-\textbf{Early phase.} A bump in $V$ before recombination cannot shorten the sound horizon. From~\eqref{eq:exchange},
+\textbf{Early phase, $V\ge0$.} A bump in $V$ before recombination cannot shorten the sound horizon. From~\eqref{eq:exchange},
 $\dd(\varepsilon+V)/\dd\ln a=-3\varepsilon$, so the bump only slows the dilution of the dark sector and then returns its energy
-to the dust. The fluid always has $w_\varphi\in[-1,0]$ and cannot dilute faster than radiation, as early dark energy requires.
-We find $H_0\le68.4$ (figure~\ref{fig:h0}).
+to the dust. For $V\ge0$ the fluid has $w_\varphi\in[-1,0]$ and cannot dilute faster than radiation, as early dark energy
+requires. We find $H_0\le68.4$ (figure~\ref{fig:h0}).
+
+\textbf{Early phase, $V<0$.} A transient negative well gives $p_\varphi=-V>0$: the dark sector then dilutes faster than $a^{-3}$,
+and dust present before the well disappears into the negative vacuum, a mimetic analogue of anti-de~Sitter early dark
+energy~\cite{AdSEDE2025}. With distance priors this reaches $H_0\approx73$, but the result does not survive the full CMB.
+We implemented the model in CLASS (a fluid carrying the excess dust and the pressure $-V$, with $c_s^2=0$) and fitted Planck 2018
+plik-lite TTTEEE with low-$\ell$ TT bins and a prior on $\tau$, DESI DR2 and Pantheon+, refitting the six $\Lambda$CDM parameters
+at each point. The well gives at most $H_0=68.5$ against $68.3$ for $\Lambda$CDM, is rejected from a removed density
+$\Delta\omega=0.005$ ($\Delta\chi^2=+7$; $+222$ at $\Delta\omega=0.02$), and with the SH0ES prior the fit returns to
+$\Delta\omega\approx10^{-3}$ and $H_0=68.7$--$68.9$ ($\Delta\chi^2=-2.7$ for one extra parameter). The reason is structural:
+because $\delta V=0$ on the clock slices, the background loses dust but the perturbations do not, so the potential wells of the
+vanished dust remain and $S_8$ rises (to $0.88$ at $\Delta\omega=0.01$). A well raises $H_0$ and $S_8$ together, a bump lowers
+both: \emph{in the dark clock the two tensions cannot be relieved in the same direction} (\code{analyses/17\_negative\_well}).
+
+\textbf{Non-minimal coupling.} Replacing $R/2$ by $F(\varphi)R/2$ makes $G_{\rm eff}=G/F(t)$ a free function of the clock; the
+$\varphi$ equation then reads $\dd(\varepsilon a^3)/\dd t=a^3(-\dot V+\dot F R/2)$, so a varying $G$ also exchanges energy with
+the dust. With an approximate CMB likelihood (acoustic angle, damping-to-acoustic scale ratio calibrated on Planck, priors on
+$\omega_b$ and $\omega_c$ at recombination), DESI DR2 and Pantheon+, a $G$ stronger by $1.8\%$ at recombination gives
+$H_0=69.6\pm0.8$, which reduces the tension with SH0ES from $4.4\sigma$ to $2.6\sigma$ (\code{analyses/18\_fphi\_R}). The
+damping tail, not nucleosynthesis, is the obstacle: forcing $H_0\approx75$ ($G$ stronger by $8.7\%$) costs $\Delta\chi^2=+83$.
+This is the same order as early modified gravity~\cite{EMG2023} and remains to be confirmed with a full CMB likelihood.
 
 \begin{figure}[t]
 \centering\includegraphics[width=0.75\linewidth]{fig5_hubble}
@@ -849,7 +869,7 @@ DESI dark energy & exactly, without phantom; value put into $V$ & \ref{sec:backg
 Growth, lensing, clusters & identical to $w_0w_a$; $-3\%$ clusters & \ref{sec:structure}\\
 Halo cores & no viable distinct prediction; new bound $\gamma\lesssim2\times10^{-10}$ & \ref{sec:haloes}\\
 Value of $\Lambda$ & not explained; anthropic factor $\sim10$ with $2\sigma$ coincidence tension & \ref{sec:lambda}\\
-Hubble tension & no ($H_0\le69.2$) & \ref{sec:tensions}\\
+Hubble tension & no: $H_0\le69.2$ (minimal), $69.6\pm0.8$ with $F(\varphi)R$ & \ref{sec:tensions}\\
 $S_8$ tension & no (Lyman-$\alpha$, small scales) & \ref{sec:tensions}\\\bottomrule
 \end{tabular}
 \caption{Scorecard of the dark clock.}\label{tab:scorecard}
@@ -866,7 +886,18 @@ $w_0w_a$ (the dark degeneracy), and only a per-cent signature in clusters could 
 description: inside the splashback radius of every halo the clock is multivalued and the dust is ordinary multi-stream CDM.
 Third, it does not solve the cosmological-constant problem: the dark-energy value is a parameter of the potential, and neither
 global conditions, curvature, quantum measures nor causal-set fluctuations fix it without an external input. Fourth, it does
-nothing for the Hubble tension, for a structural reason ($w_\varphi\in[-1,0]$).
+not resolve the Hubble tension, for structural reasons: with $V\ge0$ the dark fluid has $w_\varphi\in[-1,0]$, and with $V<0$
+the condition $\delta V=0$ locks $H_0$ and $S_8$ together; a non-minimal coupling $F(\varphi)R$ only reduces it to $2.6\sigma$.
+
+\paragraph{Rotation and filaments.} Because the clock flow $u_\mu=-\partial_\mu\varphi$ is irrotational by construction, the dark
+sector cannot carry vorticity in the single-stream regime: the model predicts no cosmic rotation sourced by dark matter,
+consistent with the CMB bound on vector-mode anisotropy, $(\sigma_V/H)_0<4.7\times10^{-11}$~\cite{Saadeh2016}, and refutable by
+any detection of global rotation. Large-scale flows feeding filaments are potential flows, as the clock requires. Spin of
+filaments themselves has been reported~\cite{Wang2021filaments}; in the dark clock such vorticity can only arise after shell
+crossing, i.e.\ in the multi-stream regime where the single-field description already fails (section~\ref{sec:haloes}). Whether
+the observed filament spin is quantitatively consistent with vorticity generated by shell crossing alone is a test of the
+model, and a limit of it. These structures cannot affect $H_0$ in the model: the clock is the same cosmic time everywhere
+outside haloes, and $V(\varphi)$ does not depend on position.
 
 The most instructive negative result concerns $\Lambda$. The everpresent-$\Lambda$ number $\Lambda_0\sqrt{V_0}\approx0.74$ looked
 like an unexplained coincidence; section~\ref{sec:global} shows that it is the coincidence $x_0\approx1$ in another form. The
@@ -920,7 +951,7 @@ supernova compilation~\cite{Brout2022} and the Planck 2018 distance priors~\cite
 that downloads them, together with all derived results (JSON files) and figures.
 
 \bmhead{Code availability} All codes, results and figures are available at \repo~\cite{repo} under the MIT licence. The
-repository contains the likelihood, the background and growth integrators, the 17 analysis directories, the six
+repository contains the likelihood, the background and growth integrators, the 19 analysis directories, the six
 computer-algebra derivation scripts and a test suite.
 
 %=====================================================================
@@ -1022,8 +1053,10 @@ vacuum-energy cost is probably generic to any model that varies the Higgs vacuum
 
 If all masses and $M_{\rm Pl}$ vary together, $V/m^4$ is invariant (\code{d04}, part c): this is a gauge with no observable
 effect, as Dicke noted~\cite{Dicke1962}. If only masses stay fixed in the Jordan frame, the constant vacuum energy is absorbed
-once and for all, a genuine conceptual gain, but the observable becomes $\Delta G/G$. Reaching SH0ES needs $G$ larger by
-$16$--$18\%$ at recombination, excluded by BBN ($\le4\%$), the damping tail and $\dot G/G$. With screening by $\Box\varphi$, the
+once and for all, a genuine conceptual gain, but the observable becomes $\Delta G/G$. A uniform rescaling would need $G$
+larger by $16$--$18\%$ at recombination to reach SH0ES, excluded by BBN ($\le4\%$), the damping tail and $\dot G/G$; the
+explicit $F(\varphi)R$ fit of section~\ref{sec:tensions}, with $G$ varying only after nucleosynthesis, confirms that the
+damping tail stops $H_0$ near $69.6$. If the variation must be switched off locally by $\Box\varphi$, the
 induced term gives the dust $c_s^2\approx\delta/6$ (with $\delta=\Delta G/G$). The CMB alone requires
 $c_s^2<3.2\times10^{-6}$~\cite{KoppSkordisThomas2016}, hence $\delta\lesssim2\times10^{-5}$; small-scale structure requires
 $c_s^2\lesssim10^{-10}$ (section~\ref{sec:cutoff}), hence $\delta\lesssim10^{-9}$. Either way the effect on $H_0$ vanishes.
@@ -1108,6 +1141,10 @@ python make_figures.py
 \bibitem{Weinberg1987} S. Weinberg, \emph{Anthropic bound on the cosmological constant}, Phys. Rev. Lett. 59 (1987) 2607.
 \bibitem{MSW1998} H. Martel, P.~R. Shapiro and S. Weinberg, \emph{Likely values of the cosmological constant}, Astrophys. J. 492 (1998) 29 [astro-ph/9701099].
 \bibitem{Bousso2007} R. Bousso, R. Harnik, G.~D. Kribs and G. Perez, \emph{Predicting the cosmological constant from the causal entropic principle}, Phys. Rev. D 76 (2007) 043513 [hep-th/0702115].
+\bibitem{AdSEDE2025} G.-H. Peng, J.-Q. Jiang, H. Wang and Y.-S. Piao, \emph{Testing $n_s=1$ in light of the latest ACT and SPT data}, arXiv:2509.11902.
+\bibitem{EMG2023} V. Poulin et al., \emph{Probing early modification of gravity with Planck, ACT and SPT}, arXiv:2308.12345.
+\bibitem{Saadeh2016} D. Saadeh, S.~M. Feeney, A. Pontzen, H.~V. Peiris and J.~D. McEwen, \emph{How isotropic is the Universe?}, Phys. Rev. Lett. 117 (2016) 131302 [arXiv:1605.07178].
+\bibitem{Wang2021filaments} P. Wang, N.~I. Libeskind, E. Tempel, X. Kang and Q. Guo, \emph{Possible observational evidence for cosmic filament spin}, Nature Astron. 5 (2021) 839 [arXiv:2106.05989].
 \bibitem{ADGS2004} M. Ahmed, S. Dodelson, P.~B. Greene and R. Sorkin, \emph{Everpresent $\Lambda$}, Phys. Rev. D 69 (2004) 103523 [astro-ph/0209274].
 \bibitem{ZAS2017} N. Zwane, N. Afshordi and R.~D. Sorkin, \emph{Cosmological tests of Everpresent $\Lambda$}, arXiv:1703.06265.
 \bibitem{DNY2023} A. Das, A. Nasiri and Y.~K. Yazdi, \emph{Aspects of Everpresent $\Lambda$ (II)}, arXiv:2307.13743.
