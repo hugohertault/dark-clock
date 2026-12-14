@@ -1,6 +1,14 @@
-"""Comptages d'amas (Sheth-Tormen, spectre Eisenstein-Hu sans oscillations).
-L'effondrement sphérique (collapse.py) donne, pour chaque modèle, la surdensité initiale δ_i nécessaire pour s'effondrer à z.
-σ8 'effectif' pour les amas : σ8_eff(z) = σ8_ref * D_ΛCDM-normalisé * δ_i,ΛCDM(z) / δ_i,modèle(z) ; masses multipliées par (1 + m_inj/m_old)."""
+"""Abondance cumulée de halos massifs (Sheth-Tormen, spectre Eisenstein-Hu sans oscillations).
+
+L'effondrement sphérique (collapse.py) donne, pour chaque fond, la surdensité initiale δ_i (à a = 0,01, même spectre
+primordial pour tous les modèles) qui s'effondre à z. À seuil ν fixé, changer de fond revient à multiplier
+l'amplitude par δ_i,ΛCDM(z)/δ_i,modèle(z) :  σ_eff(M, z) = σ_ΛCDM(M, z) · δ_i,ΛCDM / δ_i,modèle.
+La masse d'un halo est la masse totale de la coquille à l'effondrement, M = M_ancienne (1 + m_inj/m_old) : la poussière
+échangée avec le potentiel est comptée. Approximations : forme du spectre et croissance D(z) de ΛCDM pour la
+normalisation absolue (elles se simplifient au premier ordre dans les rapports entre modèles), fonction de masse
+universelle. Il s'agit d'une abondance théorique, sans sélection ni dispersion masse-observable.
+Sorties principales : N(>M)/N_ΛCDM par modèle, et les rapports à expansion fixée
+  mim / w0wa  (reconstruction mimétique contre CPL non couplé) et cos / cos_jumeau (potentiel cosinus contre son jumeau)."""
 from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.integrate import quad
@@ -26,19 +34,22 @@ def n_gt(Mmin,s8,zfac=1.0,mscale=1.0):
     dlnsdlnM=np.gradient(np.log(S),lM)
     dndlnM=rho_m/M*fnu*np.abs(dlnsdlnM)
     return np.trapezoid(dndlnM,lM)
+KINDS=['lcdm','w0wa','mim','cos_jumeau','cos']
 out={}
 for z in ['0.0','0.3','0.5','1.0']:
     dl=col['lcdm'][z]['delta_i']; row={}
-    for kind in ['lcdm','w0wa','mim']:
+    for kind in KINDS:
         d=col[kind][z]; s8eff=0.811*dl/d['delta_i']      # au redshift z, rapport des seuils (croissance déjà incluse via ΛCDM)
         row[kind]=dict(sigma8_eff_rel=dl/d['delta_i'],mscale=1+d['inj_c'])
     # croissance ΛCDM approx jusqu'à z pour la normalisation absolue
     Dz={'0.0':1.0,'0.3':0.858,'0.5':0.774,'1.0':0.607}[z]
     for M in [1e14,3e14,1e15]:
         nl=n_gt(M,0.811*Dz)
-        for kind in ['w0wa','mim']:
+        for kind in KINDS[1:]:
             r=row[kind]; n=n_gt(M,0.811*Dz*r['sigma8_eff_rel'],mscale=r['mscale'])
             row[kind]['N_sur_NLCDM_M%.0e'%M]=n/nl
+        k='N_sur_NLCDM_M%.0e'%M
+        row['mim_sur_w0wa_M%.0e'%M]=row['mim'][k]/row['w0wa'][k]; row['cos_sur_jumeau_M%.0e'%M]=row['cos'][k]/row['cos_jumeau'][k]
         # interprétation naïve : toute la poussière mimétique s'agrège, σ8 = 0,617
         row['naif_sigma8_0.617_M%.0e'%M]=n_gt(M,0.617*Dz)/nl
     out[z]=row; print('z=',z,json.dumps(row,indent=None,default=lambda x:round(x,4)))

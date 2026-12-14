@@ -1,6 +1,10 @@
 """Λ quantique (prior) + sélection d'observateurs comptés en temps propre φ (horloge sombre).
 Univers de référence : h=0.6766, Ω_m=0.31, σ8=0.81, n_s=0.965. On varie ρ_Λ = s ρ_Λ,obs à
-ρ_m a³ et spectre primordial fixés (la poussière mimétique = CDM, croissance standard)."""
+ρ_m a³ et spectre primordial fixés (la poussière mimétique = CDM, croissance standard).
+Domaine : s = ρ_Λ/ρ_Λ,obs de 10^-2.5 à 10^2.5, prior plat en ρ_Λ > 0 (les valeurs négatives ne sont pas
+échantillonnées) ; temps propre intégré de 0.05 à 300 Gyr. Le cas noté « éternel » est une fenêtre
+d'observation de 1000 Gyr sans délai, donc tronquée à 300 Gyr par la grille : c'est un cas limite
+numérique, pas une intégrale jusqu'à l'infini. Les résultats sont des quantiles de la loi a posteriori."""
 from darkclock.paths import res as rpath
 import numpy as np, json
 from scipy.integrate import quad, solve_ivp

@@ -5,4 +5,4 @@ approximate CMB likelihood (acoustic angle, damping-to-acoustic scale ratio, pri
 DESI DR2 BAO and Pantheon+; `fphi_r_profil.py` gives the likelihood profile in H₀. Set the data directory `D` at the top of
 `fphi_r.py`. Outputs: `results/fphi_r.json`, `results/fphi_r_profil.json`.
 
-Result: H₀ = 69.6 ± 0.8 with G stronger by 1.8 % at recombination (tension with SH0ES 2.6σ).
+Result: without SH0ES in the fit, H₀ = 69.6 ± 0.8 with G stronger by 1.8 % at recombination (2.6σ from SH0ES); with SH0ES included the best fit moves to 70.6.

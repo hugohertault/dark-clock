@@ -51,5 +51,7 @@ acc = [sp.simplify(sum(u_up[n]*(sp.diff(u_low[m], co[n]) - sum(Gamma(l, m, n)*u_
                         for n in range(4))) for m in range(4)]
 print('(iii) u^ν∇_ν u_μ =', acc)
 assert all(sp.simplify(c) == 0 for c in acc)
-print('    □φ = ∇_μ u^μ en FLRW =', sp.simplify(sp.diff(a**3, t)/a**3), ' (= 3H : le □φ mimétique est le taux d\'expansion)')
+theta = sp.simplify(sp.diff(a**3, t)/a**3)       # ∇_μ u^μ = (1/√-g) ∂_μ(√-g u^μ) avec u^μ = (1,0,0,0) sur le fond
+print('    θ = ∇_μ u^μ en FLRW =', theta, ' (= 3H) ; □φ = −∇_μ u^μ = −3H : −□φ est le taux d\'expansion')
+assert sp.simplify(theta - 3*sp.diff(a, t)/a) == 0
 print('D1 OK')

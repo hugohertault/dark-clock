@@ -1,7 +1,7 @@
 """Vraisemblance commune à toutes les analyses : DESI DR2 BAO + Pantheon+ + priors de distance CMB.
 
 - BAO : DESI DR2, desi_gaussian_bao_ALL_GCcomb_{mean,cov}.txt (CobayaSampler/bao_data)
-- SN  : Pantheon+ (Brout et al. 2022), z_HD > 0,01, sans calibrateurs SH0ES ; magnitude absolue
+- SN  : Pantheon+ (Brout et al. 2022), z_HD > 0,01 (1590 courbes de lumière), distances céphéides non utilisées ; magnitude absolue
         marginalisée analytiquement (prior plat) : χ² = rᵀC⁻¹r − (uᵀC⁻¹r)²/(uᵀC⁻¹u)
 - CMB : priors de distance Planck 2018 (Chen, Huang, Wang 2019) sur (R, l_A, ω_b), n_s marginalisé
         z_* et z_drag : ajustements de Hu & Sugiyama (1996) / Eisenstein & Hu (1998), recalés

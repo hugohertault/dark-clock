@@ -9,4 +9,4 @@ Supplementary analysis, not part of `run_all.sh`: it needs external codes.
 - `fits.py`: profiles in the removed density Δω, refitting the six ΛCDM parameters. Output: `results/negative_well_class_fits.json`.
 - `mimwell.py`, `growth_well.py`, `s8_bump.py`: the earlier distance-prior and linear-growth estimates (superseded by CLASS).
 
-Result: the well gives at most H₀ = 68.5 (ΛCDM 68.3) and raises S₈; see the paper, section "Results V".
+Result: without SH0ES the well gives at most H₀ = 68.5 (ΛCDM 68.3) and raises S₈; see the paper, section "Results V".

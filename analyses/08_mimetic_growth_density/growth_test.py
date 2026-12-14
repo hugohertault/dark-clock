@@ -25,6 +25,7 @@ rde=ode*a**(-3*(1+w0+wa))*np.exp(-3*wa*(1-a))/C**2; V=-w*rde
 t=np.concatenate([[0],np.cumsum(0.5*(1/Hw[1:]+1/Hw[:-1])*(lna[1]-lna[0]))])+1/(2*Hw[0]); dVdt=np.gradient(V,t)
 models['mimétique = DESI (w0wa)']=bg_mim(omc,lambda tt:(np.interp(tt,t,V),np.interp(tt,t,dVdt)))+(omc,)
 x=rec['cos']['x']; models['mimétique cosinus']=bg_mim(x[0],lambda tt:(x[1]*H0R**2*(1+np.cos(tt/(x[2]*T0R)+x[3])), -x[1]*H0R**2*np.sin(tt/(x[2]*T0R)+x[3])/(x[2]*T0R)))+(x[0],)
+Hc,_,_,_=models['mimétique cosinus']; models['jumeau non couplé du cosinus']=(Hc,x[0]/C**2*a**-3,np.zeros_like(a),x[0])   # même H(z), poussière conservée
 x=fm['expo']['x']; models['mimétique exponentiel']=bg_mim(x[0],lambda tt:(x[1]*H0R**2*np.exp(-tt/(x[2]*T0R)), -x[1]*H0R**2*np.exp(-tt/(x[2]*T0R))/(x[2]*T0R)))+(x[0],)
 out={}; gref=None; drho_ref=None
 ZD=[0,0.3,0.5,1.0]
@@ -49,4 +50,13 @@ for name,(H,eps,dV,omc) in models.items():
     out[name]=dict(ratio_drho_vs_LCDM=out_ratio,chi2_fond=chibg,sigma8=float(s8),S8=float(S8),Om=float(Om),fs8={str(z):float(fs(z)) for z,_,_ in RSD},chi2_rsd=float(chi_rsd),chi2_S8=chiS,densites=dens)
     print(f"{name:28s} fond {chibg:8.2f}  σ8 {s8:.3f}  Ωm {Om:.3f}  S8 {S8:.3f}  χ²RSD {chi_rsd:5.2f}  χ²KiDS {chiS['KiDS-Legacy']:5.2f}  χ²DES {chiS['DES-Y3']:5.2f}  fσ8(0.38,0.51,0.70)=",[round(fs(z),3) for z in [0.38,0.51,0.70]])
     print('    densités',{k:round(v,4) if v<1e3 else '%.3e'%v for k,v in dens.items()})
+# écarts relatifs maximaux de fσ8 aux six redshifts RSD, et contraste absolu δρ, pour les paires à comparer
+def ecarts(A,B):
+    fa,fb=out[A]['fs8'],out[B]['fs8']; ra,rb_=out[A]['ratio_drho_vs_LCDM'],out[B]['ratio_drho_vs_LCDM']
+    return dict(fs8_max=float(max(abs(fa[k]/fb[k]-1) for k in fa)),drho={k:float(ra[k]/rb_[k]-1) for k in ra})
+paires={'reconstruction / w0wa':('mimétique = DESI (w0wa)','w0wa (EN non couplée)'),'reconstruction / ΛCDM':('mimétique = DESI (w0wa)','ΛCDM'),
+        'w0wa / ΛCDM':('w0wa (EN non couplée)','ΛCDM'),'cosinus / jumeau':('mimétique cosinus','jumeau non couplé du cosinus'),
+        'cosinus / ΛCDM':('mimétique cosinus','ΛCDM'),'cosinus / w0wa':('mimétique cosinus','w0wa (EN non couplée)')}
+out['ecarts']={k:ecarts(*v) for k,v in paires.items()}
+for k,v in out['ecarts'].items(): print(f"{k:24s} max|Δfσ8| = {100*v['fs8_max']:.2f} %   δρ : "+', '.join(f"z={z} {100*d:+.2f} %" for z,d in v['drho'].items()))
 json.dump(out,open(rpath('growth_test.json'),'w'),indent=1)

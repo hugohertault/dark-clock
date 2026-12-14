@@ -83,18 +83,19 @@ out['D'] = {str(Ok): 3*np.sqrt(3)*np.pi/4*0.31*np.sqrt(0.69)*Ok**-1.5 for Ok in 
 def a_of(x): return np.sinh(x)**(2/3)      # unités : C/ρ_Λ = 1, temps en 1/((3/2)H_Λ)
 HL = 1.0; tfac = 1/(1.5*HL)                # t = x * tfac, H_Λ = 1 -> ρ_Λ = 1 (8πG/3=1) -> Λ = 3
 def eta(x): return quad(lambda y: tfac/a_of(y), 1e-12, x, limit=200)[0]
-eta_inf = eta(40)
+eta_inf = eta(60)
 def V_past(x0):
     e0 = eta(x0)
     return quad(lambda y: tfac*a_of(y)**3*4*np.pi/3*(e0-eta(y))**3, 1e-8, x0, limit=200)[0]
-def V_diamond():
-    # observateur de x=0 à ∞ : rayon comobile min(η, η_∞-η)
+def V_diamond(xmax):
+    # observateur suivi de x = 0 à xmax : rayon comobile min(η, η_∞ - η). Dans le futur de de Sitter le rayon
+    # propre tend vers 1/H_Λ et le quadrivolume croît au taux 4π/(3 H_Λ³) par unité de temps : il diverge.
     f = lambda y: tfac*a_of(y)**3*4*np.pi/3*min(eta(y), eta_inf-eta(y))**3
-    return quad(f, 1e-8, 12, limit=400)[0]
+    return quad(f, 1e-8, xmax, limit=400)[0]
 Lam = 3.0
 for x0 in [0.6, xobs, 2.0]:
     print(f"E. cône passé x0={x0:.2f} (Ω_Λ={np.tanh(x0)**2:.2f}) : Λ√V = {Lam*np.sqrt(V_past(x0)):.3f}")
-Vd = V_diamond()
-print(f"   diamant causal complet (éternel) : Λ√V = {Lam*np.sqrt(Vd):.3f}  -- identique pour tout Λ")
-out['E'] = dict(past_obs=Lam*np.sqrt(V_past(xobs)), diamond=Lam*np.sqrt(Vd))
+diam = {str(xm): float(Lam*np.sqrt(V_diamond(xm))) for xm in [3, 6, 12, 24]}
+print("   diamant causal complet : Λ√V tronqué à x_max =", {k: round(v, 3) for k, v in diam.items()}, " -> diverge (taux asymptotique 4π/(3H_Λ³))")
+out['E'] = dict(past_obs=Lam*np.sqrt(V_past(xobs)), diamond_tronque=diam, diamond='infini')
 json.dump(out, open(rpath('lambda_globale.json'), 'w'), indent=1)

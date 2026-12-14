@@ -1,0 +1,56 @@
+{
+ "xi_max": 6.0,
+ "adoucissement": 0.0001,
+ "rtol": 1e-09,
+ "iterations": 60,
+ "residu": 0.00018714026549226936,
+ "caustique_externe_sur_r_ta": 0.36323828285173665,
+ "t_caustique_sur_t_ta": 2.6848591445964956,
+ "caustiques_sur_r_ta": [
+  0.36323828285173665,
+  0.23540975295427202,
+  0.17829785851817803,
+  0.14503667468395776,
+  0.12299673649043541,
+  0.10720978940425141,
+  0.09528579459693276,
+  0.08592998116870376
+ ],
+ "densite_moyenne_dans_caustique_sur_fond": 78.32144098435518,
+ "M_caustique_sur_M_ta": 0.6761347215833935,
+ "R200m_sur_r_ta": 0.24508616276992432,
+ "R200m_sur_r_caustique": 0.6747255846652083,
+ "r_caustique_sur_R200m": 1.4820840097477397,
+ "pente_densite_0p01_0p1_rta": -2.335350280036896,
+ "convergence": [
+  {
+   "xi_max": 4.0,
+   "caustique_externe_sur_r_ta": 0.35706661033648457,
+   "densite_moyenne_dans_caustique_sur_fond": 82.31199572267103,
+   "r_caustique_sur_R200m": 1.4521660210700587
+  },
+  {
+   "xi_max": 5.0,
+   "caustique_externe_sur_r_ta": 0.3621795563561512,
+   "densite_moyenne_dans_caustique_sur_fond": 79.1700708108546,
+   "r_caustique_sur_R200m": 1.4768752974003099
+  },
+  {
+   "xi_max": 5.0,
+   "soft": 0.0003,
+   "caustique_externe_sur_r_ta": 0.36246636221156514,
+   "densite_moyenne_dans_caustique_sur_fond": 78.9035045225709,
+   "r_caustique_sur_R200m": 1.4782936452658222
+  },
+  {
+   "xi_max": 5.0,
+   "rtol": 1e-07,
+   "caustique_externe_sur_r_ta": 0.3621619856250451,
+   "densite_moyenne_dans_caustique_sur_fond": 79.18699005942382,
+   "r_caustique_sur_R200m": 1.4767885767211404
+  }
+ ],
+ "reference_Bertschinger_1985": {
+  "caustique_externe_sur_r_ta": 0.364
+ }
+}

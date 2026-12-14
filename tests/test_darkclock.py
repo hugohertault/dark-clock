@@ -87,6 +87,57 @@ def test_growth_lcdm_growth_index():
     assert abs(f0/Om0**0.55 - 1) < 0.01
 
 
+def test_substepping_leaves_smooth_background_unchanged():
+    """nsub > 1 raffine le pas sans changer un fond lisse (V linéaire en t)."""
+    from darkclock.mimetic import H_mimetic
+    lna = np.linspace(np.log(1e-8), 0, 2000)
+    k = 1e-9
+    H1 = H_mimetic(lna, 0.12, lambda t: (k*t, k), OB)[0]
+    H4 = H_mimetic(lna, 0.12, lambda t: (k*t, k), OB, nsub=4)[0]
+    assert H4.shape == H1.shape
+    assert np.max(np.abs(H4/H1 - 1)) < 2e-3
+
+
+def test_smoothed_brownian_variance():
+    """Λ = αB(V)/V lissé par e^(-u/δ)/δ en u = ln(V/V') ≥ 0, à histoire fixée : V Var/α² = 2/(2-δ)."""
+    for d in (0.5, 1.0, 1.5):
+        u = np.linspace(0, 60*d, 6001); w = np.exp(-u/d)/d; du = u[1] - u[0]
+        cov = np.exp(np.minimum.outer(u, u))
+        W = w*du; W[0] *= 0.5; W[-1] *= 0.5
+        assert abs(W @ cov @ W - 2/(2 - d)) < 2e-2*2/(2 - d)
+
+
+def test_curvature_invariant_is_constant():
+    """μ = Ω_Λ Ω_m² / |Ω_k|³ ne dépend pas de l'époque (poussière + Λ + courbure)."""
+    Om, OL, Ok = 0.31, 0.6877, 0.0023
+    a = np.logspace(-3, 2, 11); E2 = Om/a**3 + OL + Ok/a**2
+    mu = (OL/E2)*(Om/a**3/E2)**2/(Ok/a**2/E2)**3
+    assert np.max(np.abs(mu/mu[0] - 1)) < 1e-10
+
+
+def _result(name):
+    import json
+    path = os.path.join(ROOT, 'results', name)
+    if not os.path.exists(path):
+        pytest.skip(f'{name} absent : lancer run_all.sh')
+    return json.load(open(path))
+
+
+def test_spherical_collapse_eds_threshold():
+    """Seuil linéaire extrapolé dans Einstein-de Sitter : 3(12π)^(2/3)/20 = 1,6865."""
+    eds = _result('collapse.json')['eds']
+    exact = 3*(12*np.pi)**(2/3)/20
+    assert abs(eds['0.0001'] - exact) < 5e-4
+    assert abs(eds['0.01'] - exact) < 0.03
+
+
+def test_self_similar_outer_caustic():
+    """Caustique externe de l'accrétion auto-similaire radiale : 0,364 r_ta (Bertschinger 1985)."""
+    r = _result('caustique_autosimilaire.json')
+    assert abs(r['caustique_externe_sur_r_ta'] - 0.364) < 3e-3
+    assert 1.4 < r['r_caustique_sur_R200m'] < 1.55
+
+
 @pytest.mark.parametrize('script', sorted(f for f in os.listdir(os.path.join(ROOT, 'derivations'))
                                            if f.startswith('d') and f.endswith('.py')))
 def test_symbolic_derivations(script):
